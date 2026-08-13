@@ -1,0 +1,232 @@
+"use client";
+
+import React, { useState } from "react";
+import JSZip from "jszip";
+import { Download, FileImage, CheckCircle2, Sparkles, Archive } from "lucide-react";
+import { UploadZone } from "@/components/ui/UploadZone";
+import { Button } from "@/components/ui/Button";
+import { formatBytes } from "@/lib/utils";
+import { getPdfDocument, renderPdfPageToDataUrl } from "@/lib/pdfUtils";
+
+interface PageImage {
+  pageIndex: number;
+  dataUrl: string;
+  name: string;
+}
+
+export function PdfToJpgTool() {
+  const [file, setFile] = useState<File | null>(null);
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState<number>(0);
+  const [images, setImages] = useState<PageImage[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFileSelected = async (files: File[]) => {
+    if (!files[0]) return;
+    const selected = files[0];
+    setFile(selected);
+    setImages([]);
+    setError(null);
+    setProgress(0);
+
+    try {
+      const pdfDoc = await getPdfDocument(selected);
+      setTotalPages(pdfDoc.numPages);
+    } catch (err: any) {
+      setError("Failed to load PDF. Please ensure the file is a valid PDF document.");
+    }
+  };
+
+  const handleConvert = async () => {
+    if (!file) return;
+    setIsProcessing(true);
+    setError(null);
+    setImages([]);
+    setProgress(0);
+
+    try {
+      const pdfDoc = await getPdfDocument(file);
+      const convertedList: PageImage[] = [];
+      const baseName = file.name.replace(/\.pdf$/i, "");
+
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i);
+        // Render at ultra-high resolution (scale 2.0) with automatic white border cropping enabled
+        const dataUrl = await renderPdfPageToDataUrl(page, 2.0, "image/jpeg", 0.95, true);
+        convertedList.push({
+          pageIndex: i,
+          dataUrl,
+          name: `${baseName}_page_${i}.jpg`,
+        });
+        setProgress(Math.round((i / pdfDoc.numPages) * 100));
+      }
+
+      setImages(convertedList);
+    } catch (err: any) {
+      setError("Failed to convert PDF pages to images. Ensure the file is not corrupted.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleDownloadZip = async () => {
+    if (images.length === 0 || !file) return;
+    const zip = new JSZip();
+    const folder = zip.folder("pdf_images");
+
+    for (const img of images) {
+      const base64Data = img.dataUrl.split(",")[1];
+      folder?.file(img.name, base64Data, { base64: true });
+    }
+
+    const content = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a");
+    const baseName = file.name.replace(/\.pdf$/i, "");
+    a.href = URL.createObjectURL(content);
+    a.download = `${baseName}_images.zip`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  return (
+    <div className="space-y-6">
+      {!file ? (
+        <UploadZone
+          accept=".pdf"
+          multiple={false}
+          maxSizeMB={100}
+          onFilesSelected={handleFileSelected}
+          label="Drop your PDF here to extract images"
+          sublabel="Extracts crisp, borderless high-resolution JPG photos automatically."
+        />
+      ) : (
+        <div className="bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] rounded-2xl p-6 shadow-2xs space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400">
+                <FileImage className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">
+                  {file.name}
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  Total Pages: <span className="font-bold text-[#9E8A63] dark:text-[#D4C39C]">{totalPages}</span> • {formatBytes(file.size)}
+                </p>
+              </div>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setFile(null);
+                setImages([]);
+              }}
+            >
+              Change PDF
+            </Button>
+          </div>
+
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={handleConvert}
+            isLoading={isProcessing}
+            className="w-full"
+          >
+            <Sparkles className="w-4 h-4 mr-2" /> Convert {totalPages} PDF Pages to Photos
+          </Button>
+
+          {isProcessing && (
+            <div className="space-y-2 pt-2">
+              <div className="flex justify-between text-xs text-zinc-500 font-medium">
+                <span>Rendering borderless photos...</span>
+                <span>{progress}%</span>
+              </div>
+              <div className="w-full h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#141517] dark:bg-[#F4F0E6] transition-all duration-300"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {images.length > 0 && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 space-y-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517]">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    {images.length} Borderless Photos Extracted!
+                  </h4>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    Cropped white margins automatically. Ready for high-res download.
+                  </p>
+                </div>
+              </div>
+
+              <Button variant="primary" size="lg" onClick={handleDownloadZip}>
+                <Archive className="w-4 h-4 mr-2" /> Download All as ZIP Archive
+              </Button>
+            </div>
+          </div>
+
+          {/* Grid of Page Preview Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {images.map((img) => (
+              <div
+                key={img.pageIndex}
+                className="bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] rounded-2xl p-4 shadow-2xs space-y-3 flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#F4F0E6] dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6] font-bold text-xs">
+                    Page {img.pageIndex}
+                  </span>
+                  <span className="text-[10px] uppercase font-semibold text-zinc-400">
+                    JPG
+                  </span>
+                </div>
+
+                <div className="rounded-xl overflow-hidden flex items-center justify-center p-1 bg-zinc-100 dark:bg-zinc-900">
+                  <img
+                    src={img.dataUrl}
+                    alt={`Page ${img.pageIndex}`}
+                    className="max-h-56 object-contain rounded-lg shadow-sm"
+                  />
+                </div>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const a = document.createElement("a");
+                    a.href = img.dataUrl;
+                    a.download = img.name;
+                    a.click();
+                  }}
+                  className="w-full"
+                >
+                  <Download className="w-4 h-4 mr-1.5" /> Download Page {img.pageIndex}
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

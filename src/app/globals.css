@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Warm Parchment Luxury Ivory (Unique, non-generic shade) */
+  --background: #F4F0E6;
+  --surface: #EFEBE0;
+  --card-bg: #FFFFFF;
+  --foreground: #141517;
+  --muted: #64676E;
+  --accent: #9E8A63;
+  --accent-teal: #0A9690;
+  --border: #E2DDD0;
+}
+
+.dark {
+  /* Deep Matte Black & Matte Charcoal */
+  --background: #111215;
+  --surface: #18191D;
+  --card-bg: #18191D;
+  --foreground: #F4F0E6;
+  --muted: #9DA0A8;
+  --accent: #D4C39C;
+  --accent-teal: #2DD4BF;
+  --border: #25272D;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bg-nettie-bg {
+  background-color: var(--background);
+}
+
+.bg-nettie-surface {
+  background-color: var(--card-bg);
+}
+
+.border-nettie {
+  border-color: var(--border);
+}
+
+.text-accent-gold {
+  color: var(--accent);
+}
+
+.text-accent-teal {
+  color: var(--accent-teal);
+}
+
+@keyframes flowTriColor {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-flow-tricolor {
+  background: linear-gradient(90deg, #FF9933 0%, #F4F0E6 33%, #10B981 66%, #FF9933 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowTriColor 5s ease infinite;
+}
+
+.dark .animate-flow-tricolor {
+  background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 33%, #10B981 66%, #FF9933 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowTriColor 5s ease infinite;
+}
+
+/* ── Global Focus & Accent Overrides ── */
+/* Eliminates the browser-default green focus ring on all form elements */
+
+@theme inline {
+  --color-ring: #141517;
+}
+
+:root {
+  accent-color: #141517;
+}
+
+.dark {
+  accent-color: #F4F0E6;
+}
+
+/* Override Tailwind's default ring color so focus:ring-2 is never green */
+*:focus {
+  --tw-ring-color: #141517;
+}
+.dark *:focus {
+  --tw-ring-color: #F4F0E6;
+}
+
+/* Force native outline on inputs/textareas/selects/buttons to brand */
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible {
+  outline-color: #141517;
+}
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus,
+.dark button:focus-visible {
+  outline-color: #F4F0E6;
+}
+
+/* Scrollbar accent (for browsers that support it) */
+* {
+  scrollbar-color: #141517 transparent;
+}
+.dark * {
+  scrollbar-color: #F4F0E6 transparent;
+}
