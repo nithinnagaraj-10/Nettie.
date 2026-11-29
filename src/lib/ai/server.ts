@@ -37,6 +37,42 @@ export function errorResponse(err: unknown): Response {
     return Response.json({ error: err.message, code: err.code }, { status: err.status });
   }
   console.error("[ai]", err);
+
+  // AI SDK errors are often wrapped (retries, stream errors): find the underlying gateway/API error.
+  const seen = new Set<unknown>();
+  const queue: unknown[] = [err];
+  type GatewayLike = { name?: string; type?: string; statusCode?: number; message?: string };
+  let gw = null as GatewayLike | null;
+  while (queue.length && !gw) {
+    const e = queue.shift() as Record<string, unknown> | null;
+    if (!e || typeof e !== "object" || seen.has(e)) continue;
+    seen.add(e);
+    if (typeof e.name === "string" && e.name.startsWith("Gateway")) gw = e as GatewayLike;
+    queue.push(e.cause, e.lastError, ...((Array.isArray(e.errors) ? e.errors : []) as unknown[]));
+  }
+  if (gw) {
+    const msg = String(gw.message ?? "");
+    if (gw.statusCode === 401 || gw.type === "authentication_error") {
+      return Response.json(
+        { error: "The AI service isn't connected yet (AI Gateway authentication failed).", code: "ai_not_configured" },
+        { status: 503 }
+      );
+    }
+    if (gw.statusCode === 402 || /credit|payment|billing|insufficient|top.?up/i.test(msg)) {
+      return Response.json(
+        { error: "The AI service is temporarily unavailable (AI Gateway credits or billing need attention).", code: "ai_not_configured" },
+        { status: 503 }
+      );
+    }
+    if (gw.statusCode === 429 || gw.type === "rate_limit_exceeded") {
+      return Response.json({ error: "The AI service is busy right now. Please try again in a minute.", code: "ai_busy" }, { status: 503 });
+    }
+    return Response.json(
+      { error: "The AI service returned an error. Please try again.", code: `gateway_${gw.type ?? "error"}` },
+      { status: 502 }
+    );
+  }
+
   if (APICallError.isInstance(err)) {
     if (err.statusCode === 429) {
       return Response.json(
