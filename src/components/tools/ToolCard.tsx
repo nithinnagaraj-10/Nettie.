@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ToolMetadata } from "@/lib/tools-registry";
+import { preloadTool } from "./preloadTool";
 import { NettieToolmark } from "@/components/ui/NettieToolmark";
 
 export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; headingLevel?: "h2" | "h3" }) {
@@ -8,6 +11,9 @@ export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; he
   return (
     <Link
       href={`/tools/${tool.slug}`}
+      onPointerEnter={() => preloadTool(tool.slug)}
+      onFocus={() => preloadTool(tool.slug)}
+      onTouchStart={() => preloadTool(tool.slug)}
       className="group p-5 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark hover:border-ink dark:hover:border-zinc-500 shadow-2xs hover:shadow-xs transition-all duration-150 flex flex-col justify-between"
     >
       <div className="space-y-3.5">

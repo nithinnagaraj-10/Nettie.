@@ -113,7 +113,7 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/80 dark:border-zinc-800/80 pb-6">
         <div className="space-y-1">
-          <h1 className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">{tool.name}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">{tool.name}</h1>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">{tool.description}</p>
         </div>
         <PrivacyBadge mode={tool.processingMode} label={tool.privacyModeLabel} />

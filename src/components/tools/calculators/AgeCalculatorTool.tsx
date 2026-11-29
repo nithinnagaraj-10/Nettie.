@@ -57,7 +57,7 @@ export function AgeCalculatorTool() {
             <p className="text-xs font-semibold text-ink dark:text-ivory">
               Exact Age
             </p>
-            <p className="text-3xl sm:text-5xl font-black text-ink dark:text-ivory font-mono mt-2">
+            <p className="text-3xl sm:text-5xl font-bold text-ink dark:text-ivory font-mono mt-2">
               {stats.years} <span className="text-lg text-gold dark:text-gold-soft">Years</span> {stats.months}{" "}
               <span className="text-lg text-gold dark:text-gold-soft">Months</span> {stats.days}{" "}
               <span className="text-lg text-gold dark:text-gold-soft">Days</span>
@@ -70,7 +70,7 @@ export function AgeCalculatorTool() {
                 <Cake className="w-5 h-5" />
               </div>
               <p className="text-xs text-zinc-500">Next Birthday In</p>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-100 font-mono mt-1">
+              <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-1">
                 {stats.daysToNextBday} <span className="text-sm font-normal text-zinc-500">Days</span>
               </p>
             </div>
@@ -80,7 +80,7 @@ export function AgeCalculatorTool() {
                 <Calendar className="w-5 h-5" />
               </div>
               <p className="text-xs text-zinc-500">Total Days Lived</p>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-100 font-mono mt-1">
+              <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-1">
                 {stats.totalDays.toLocaleString()}{" "}
                 <span className="text-sm font-normal text-zinc-500">Days</span>
               </p>
@@ -91,7 +91,7 @@ export function AgeCalculatorTool() {
                 <Clock className="w-5 h-5" />
               </div>
               <p className="text-xs text-zinc-500">Total Hours Lived</p>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-100 font-mono mt-1">
+              <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-1">
                 {stats.totalHours.toLocaleString()}{" "}
                 <span className="text-sm font-normal text-zinc-500">Hours</span>
               </p>

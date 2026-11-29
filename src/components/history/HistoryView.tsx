@@ -27,7 +27,7 @@ export function HistoryView() {
   return (
     <div className="space-y-8 w-full max-w-4xl mx-auto py-6 sm:py-10">
       <header className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-ink dark:text-ivory tracking-tight flex items-center gap-3">
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink dark:text-ivory tracking-tight flex items-center gap-3">
           <History className="w-8 h-8 text-gold dark:text-gold-soft" aria-hidden="true" />
           Recent activity
         </h1>

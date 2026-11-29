@@ -13,7 +13,7 @@ export default function ToolsCatalogPage() {
   return (
     <div className="space-y-8 w-full">
       <div className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-ink dark:text-ivory tracking-tight">All tools</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink dark:text-ivory tracking-tight">All tools</h1>
         <p className="text-sm text-muted dark:text-zinc-400">
           Free, private utilities that run entirely in your browser.
         </p>

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import jsQR from "jsqr";
-import { Camera, UploadCloud, Copy, Check, ExternalLink, QrCode } from "lucide-react";
+import { Camera, UploadCloud, Copy, Check, ExternalLink } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
 import { loadImage, readFileAsDataURL } from "@/lib/utils";
@@ -238,12 +238,9 @@ export function QrScannerTool() {
 
       {decodedData && (
         <div
-          className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4"
+          className="fade-up p-5 sm:p-6 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark text-center space-y-4"
           role="status"
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
-            <QrCode className="w-6 h-6" aria-hidden="true" />
-          </div>
           <div>
             <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">QR code decoded</h3>
             <div className="mt-3 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-800 dark:text-zinc-200 break-all select-all whitespace-pre-wrap">

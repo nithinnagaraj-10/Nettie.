@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
 import { cn, fileMatchesAccept } from "@/lib/utils";
 
@@ -13,6 +13,9 @@ interface UploadZoneProps {
   sublabel?: string;
   className?: string;
 }
+
+/** Only the most recently mounted zone receives page-wide drops. */
+const zoneStack: string[] = [];
 
 /** Human-friendly list of extensions from an accept string, e.g. "PDF, DOCX". */
 function describeAccept(accept?: string) {
@@ -63,6 +66,50 @@ export function UploadZone({
   };
 
   const openPicker = () => fileInputRef.current?.click();
+
+  // Let people drop files anywhere on the page, not just on the box.
+  const [pageDrag, setPageDrag] = useState(false);
+  const processRef = useRef(processFiles);
+  useEffect(() => {
+    processRef.current = processFiles;
+  });
+  useEffect(() => {
+    zoneStack.push(hintId);
+    let depth = 0;
+    const isTop = () => zoneStack[zoneStack.length - 1] === hintId;
+    const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes("Files");
+    const onEnter = (e: DragEvent) => {
+      if (!isTop() || !hasFiles(e)) return;
+      depth++;
+      setPageDrag(true);
+    };
+    const onLeave = (e: DragEvent) => {
+      if (!isTop() || !hasFiles(e)) return;
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) setPageDrag(false);
+    };
+    const onOver = (e: DragEvent) => {
+      if (isTop() && hasFiles(e)) e.preventDefault();
+    };
+    const onDrop = (e: DragEvent) => {
+      if (!isTop() || !hasFiles(e)) return;
+      e.preventDefault();
+      depth = 0;
+      setPageDrag(false);
+      processRef.current(e.dataTransfer?.files ?? null);
+    };
+    window.addEventListener("dragenter", onEnter);
+    window.addEventListener("dragleave", onLeave);
+    window.addEventListener("dragover", onOver);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      zoneStack.splice(zoneStack.indexOf(hintId), 1);
+      window.removeEventListener("dragenter", onEnter);
+      window.removeEventListener("dragleave", onLeave);
+      window.removeEventListener("dragover", onOver);
+      window.removeEventListener("drop", onDrop);
+    };
+  }, [hintId]);
 
   return (
     <div className={cn("w-full", className)}>
@@ -122,6 +169,15 @@ export function UploadZone({
           {multiple ? " each" : ""}
         </p>
       </div>
+
+      {pageDrag && (
+        <div className="fixed inset-0 z-[60] pointer-events-none flex items-center justify-center bg-ivory/80 dark:bg-night/80 backdrop-blur-sm fade-up">
+          <div className="rounded-2xl border-2 border-dashed border-ink dark:border-ivory px-10 py-8 text-center">
+            <UploadCloud className="w-8 h-8 mx-auto text-ink dark:text-ivory" aria-hidden="true" />
+            <p className="mt-3 text-base font-semibold text-ink dark:text-ivory">Drop to add {multiple ? "files" : "your file"}</p>
+          </div>
+        </div>
+      )}
 
       {errorMsg && (
         <div

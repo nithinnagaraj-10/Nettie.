@@ -119,7 +119,7 @@ export function EmiCalculatorTool() {
             <p className="text-xs text-ink dark:text-ivory font-medium">
               Monthly EMI Payment
             </p>
-            <p className="text-3xl font-black text-ink dark:text-ivory font-mono mt-1">
+            <p className="text-3xl font-bold text-ink dark:text-ivory font-mono mt-1">
               {symbol}{Math.round(emi).toLocaleString()}
             </p>
           </div>

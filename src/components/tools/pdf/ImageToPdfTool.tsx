@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { Download, Images, Trash2, ArrowUp, ArrowDown, CheckCircle2, Sparkles } from "lucide-react";
+import { Download, Images, Trash2, ArrowUp, ArrowDown, Sparkles } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
 import { formatBytes, downloadFile } from "@/lib/utils";
@@ -163,13 +163,10 @@ export function ImageToPdfTool() {
       )}
 
       {pdfBlob && (
-        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
+        <div className="fade-up p-5 sm:p-6 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark text-center space-y-4">
           <div>
             <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-              PDF Document Created!
+              PDF ready
             </h4>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               Borderless & auto-fitted • PDF size: {formatBytes(pdfBlob.size)}

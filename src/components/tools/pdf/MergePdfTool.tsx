@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { Download, FileText, Trash2, ArrowUp, ArrowDown, CheckCircle2 } from "lucide-react";
+import { Download, FileText, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
 import { formatBytes, downloadFile, readFileAsArrayBuffer } from "@/lib/utils";
@@ -208,16 +208,13 @@ export function MergePdfTool() {
       )}
 
       {mergedBlob && (
-        <div className="p-6 rounded-2xl bg-ivory dark:bg-coal border border-line dark:border-line-dark text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sand dark:bg-zinc-800 text-gold dark:text-gold-soft mb-1">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
+        <div className="fade-up p-5 sm:p-6 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark text-center space-y-4">
           <div>
             <h4 className="text-base font-bold text-ink dark:text-ivory">
-              PDF Files Merged Successfully!
+              Merged PDF ready
             </h4>
             <p className="text-xs text-muted dark:text-zinc-400 mt-0.5">
-              Merged document size: {formatBytes(mergedBlob.size)} (Processed 100% locally in browser)
+              Merged document size: {formatBytes(mergedBlob.size)}
             </p>
           </div>
           <Button

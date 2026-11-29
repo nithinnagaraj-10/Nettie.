@@ -26,7 +26,7 @@ export default function PricingPage() {
   return (
     <div className="space-y-12 max-w-4xl mx-auto pb-12">
       <header className="space-y-4 text-center sm:text-left">
-        <h1 className="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
           Every tool is free. No catch.
         </h1>
         <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
@@ -47,7 +47,7 @@ export default function PricingPage() {
             </h2>
             <p className="text-xs text-muted dark:text-zinc-400 mt-1">The only plan. Everything included.</p>
           </div>
-          <p className="text-4xl font-black text-ink dark:text-ivory">
+          <p className="text-4xl font-bold text-ink dark:text-ivory">
             ₹0 <span className="text-sm font-semibold text-muted dark:text-zinc-400">/ forever</span>
           </p>
         </div>

@@ -155,7 +155,7 @@ export function GstCalculatorTool() {
 
             <div className="pt-2">
               <span className="text-xs font-semibold text-zinc-500">Total Amount Payable</span>
-              <p className="text-3xl font-black text-zinc-900 dark:text-zinc-100 font-mono mt-1">
+              <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-1">
                 {symbol}{totalAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
               </p>
             </div>

@@ -15,7 +15,7 @@ export function LegalPage({
   return (
     <article className="max-w-3xl mx-auto py-6 sm:py-10 space-y-10">
       <header className="space-y-3">
-        <h1 className="text-3xl sm:text-5xl font-black text-ink dark:text-ivory tracking-tight">{title}</h1>
+        <h1 className="text-3xl sm:text-5xl font-bold text-ink dark:text-ivory tracking-tight">{title}</h1>
         <p className="text-xs text-muted dark:text-zinc-500">Last updated: {updated}</p>
         <div className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">{intro}</div>
       </header>

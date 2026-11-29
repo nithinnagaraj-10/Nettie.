@@ -62,7 +62,7 @@ export function WordCounterTool() {
             <p className="text-[11px] font-semibold text-muted dark:text-zinc-400">
               {stat.label}
             </p>
-            <p className="text-2xl sm:text-3xl font-black text-ink dark:text-ivory mt-1">
+            <p className="text-2xl sm:text-3xl font-bold text-ink dark:text-ivory mt-1">
               {stat.value}
             </p>
           </div>

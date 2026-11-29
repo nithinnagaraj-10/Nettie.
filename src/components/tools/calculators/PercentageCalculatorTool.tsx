@@ -50,7 +50,7 @@ export function PercentageCalculatorTool() {
 
         <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between">
           <span className="text-xs text-zinc-500">Result:</span>
-          <span className="text-2xl font-black text-gold dark:text-gold-soft font-mono">
+          <span className="text-2xl font-bold text-gold dark:text-gold-soft font-mono">
             {m1Result.toLocaleString(undefined, { maximumFractionDigits: 4 })}
           </span>
         </div>
@@ -82,7 +82,7 @@ export function PercentageCalculatorTool() {
 
         <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between">
           <span className="text-xs text-zinc-500">Result:</span>
-          <span className="text-2xl font-black text-gold dark:text-gold-soft font-mono">
+          <span className="text-2xl font-bold text-gold dark:text-gold-soft font-mono">
             {m2Result.toFixed(2)}%
           </span>
         </div>
@@ -118,7 +118,7 @@ export function PercentageCalculatorTool() {
             {m3Percent >= 0 ? "Increase of:" : "Decrease of:"}
           </span>
           <span
-            className={`text-2xl font-black font-mono ${
+            className={`text-2xl font-bold font-mono ${
               m3Percent >= 0 ? "text-gold dark:text-gold-soft" : "text-red-500"
             }`}
           >

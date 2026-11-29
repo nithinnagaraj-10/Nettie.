@@ -40,7 +40,7 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
     <>
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-coal border border-line dark:border-line-dark shadow-2xs space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-xl">
-          <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
             Questions this page didn&apos;t answer?
           </h3>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -100,9 +100,6 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
 
             {sentSuccess ? (
               <div className="p-8 text-center space-y-3 bg-ivory/60 dark:bg-zinc-800/60 rounded-2xl border border-line dark:border-zinc-700">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-2">
-                  <Check className="w-6 h-6" />
-                </div>
                 <h5 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">Opening Your Email Client...</h5>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   Your message has been formatted for <span className="font-bold">{email}</span>.

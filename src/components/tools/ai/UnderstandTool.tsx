@@ -344,7 +344,7 @@ export function UnderstandTool() {
                   <p className="text-xs text-muted dark:text-zinc-400">{result.contentType}</p>
                 ) : null}
                 {result.title ? (
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-ink dark:text-ivory leading-tight">{result.title}</h2>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-ivory leading-tight">{result.title}</h2>
                 ) : (
                   <div className="skeleton h-7 w-3/4" />
                 )}

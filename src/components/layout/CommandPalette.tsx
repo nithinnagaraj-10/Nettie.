@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, ArrowRight, X } from "lucide-react";
 import { searchTools } from "@/lib/tools-registry";
 import { NettieToolmark } from "@/components/ui/NettieToolmark";
+import { preloadTool } from "@/components/tools/preloadTool";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -44,7 +45,8 @@ function PalettePanel({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     listRef.current?.querySelector(`[data-index="${activeIndex}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex]);
+    if (results[activeIndex]) preloadTool(results[activeIndex].slug);
+  }, [activeIndex, results]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {

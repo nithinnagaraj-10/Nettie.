@@ -184,7 +184,7 @@ export function PdfToJpgTool() {
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-                    {images.length} Borderless Photos Extracted!
+                    {images.length} {images.length === 1 ? "image" : "images"} ready
                   </h4>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">
                     Cropped white margins automatically. Ready for high-res download.

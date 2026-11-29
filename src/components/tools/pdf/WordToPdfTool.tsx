@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, FileCheck, CheckCircle2 } from "lucide-react";
+import { Download, FileCheck } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
 import { baseName, downloadFile, formatBytes, readFileAsArrayBuffer } from "@/lib/utils";
@@ -101,11 +101,8 @@ export function WordToPdfTool() {
       {output && file && (
         <div
           role="status"
-          className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4"
+          className="fade-up p-5 sm:p-6 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark text-center space-y-4"
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
-            <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
-          </div>
           <div>
             <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">PDF created</h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">Size: {formatBytes(output.blob.size)}</p>

@@ -4,6 +4,7 @@ import { Lock, Zap, CheckCircle2, ArrowRight } from "lucide-react";
 import { NettieToolmark } from "@/components/ui/NettieToolmark";
 import { HomeSearchButton } from "@/components/home/HomeSearchButton";
 import { HomeToolGrid } from "@/components/home/HomeToolGrid";
+import { RecentTools } from "@/components/home/RecentTools";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function HomePage() {
 
       <section className="text-center space-y-5 pt-2 sm:pt-4">
         <div className="space-y-3">
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-ink dark:text-ivory leading-[1.08] max-w-3xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-ink dark:text-ivory leading-[1.08] max-w-3xl mx-auto">
             Simple tools for everyday digital work.
           </h1>
         </div>
@@ -33,8 +34,9 @@ export default function HomePage() {
           Convert, compress, calculate, format and create — free, with no sign-up. Now with AI that translates whole
           documents and explains any link in your language.
         </p>
-        <div className="max-w-xl mx-auto pt-2">
+        <div className="max-w-xl mx-auto pt-2 space-y-4">
           <HomeSearchButton />
+          <RecentTools />
         </div>
       </section>
 
@@ -59,17 +61,17 @@ export default function HomePage() {
           <Link
             key={f.slug}
             href={`/tools/${f.slug}`}
-            className="group relative overflow-hidden p-6 sm:p-7 rounded-2xl bg-ink text-ivory dark:bg-ivory dark:text-ink border border-ink dark:border-ivory hover:-translate-y-0.5 transition-transform"
+            className="group relative overflow-hidden p-6 sm:p-7 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark hover:border-ink dark:hover:border-zinc-500 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <span className="p-2.5 rounded-xl bg-white/10 dark:bg-ink/10 [&_svg]:text-gold-soft dark:[&_svg]:text-gold">
+              <span className="p-2.5 rounded-xl bg-ivory dark:bg-zinc-800">
                 <NettieToolmark slug={f.slug} size="lg" />
               </span>
             </div>
-            <h3 className="mt-5 text-2xl font-black tracking-tight">{f.title}</h3>
-            <p className="font-semibold">{f.line}</p>
-            <p className="mt-2 text-sm leading-relaxed opacity-75 max-w-md">{f.body}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold">
+            <h3 className="mt-5 text-2xl font-bold tracking-tight text-ink dark:text-ivory">{f.title}</h3>
+            <p className="font-medium text-ink dark:text-ivory">{f.line}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted dark:text-zinc-400 max-w-md">{f.body}</p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink dark:text-ivory">
               Try it <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </span>
           </Link>
@@ -83,7 +85,7 @@ export default function HomePage() {
         className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark space-y-6"
       >
         <div className="space-y-2">
-          <h2 id="private-by-design" className="text-2xl font-black text-ink dark:text-ivory tracking-tight">
+          <h2 id="private-by-design" className="text-2xl font-bold text-ink dark:text-ivory tracking-tight">
             Everyday tools run on your device. AI tools never keep your content.
           </h2>
           <p className="text-sm text-muted dark:text-zinc-400 leading-relaxed max-w-2xl">

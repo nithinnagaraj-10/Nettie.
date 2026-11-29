@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { Download, Sparkles, Check, FileText, Info } from "lucide-react";
+import { Download, Sparkles, FileText } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
 import { ProcessingState } from "@/components/ui/ProcessingState";
@@ -212,11 +212,8 @@ export function CompressPdfTool() {
       {result && (
         <div
           role="status"
-          className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4"
+          className="fade-up p-5 sm:p-6 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark text-center space-y-4"
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
-            {result.keptOriginal ? <Info className="w-6 h-6" aria-hidden="true" /> : <Check className="w-6 h-6" aria-hidden="true" />}
-          </div>
           <div className="space-y-1">
             <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
               {result.keptOriginal ? "This PDF is already well optimised" : "PDF compressed"}
