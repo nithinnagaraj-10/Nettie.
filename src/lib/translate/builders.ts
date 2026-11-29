@@ -163,10 +163,22 @@ export async function buildOverlayPdf(
     if (!page) continue;
     const bold = src.kind === "heading";
     const pad = 1.5;
-    page.drawRectangle({ x: box.x - pad, y: box.y - pad, width: box.w + pad * 2, height: box.h + pad * 2, color: rgb(1, 1, 1) });
+    // Translations are often longer. Before shrinking the font, let the text use empty space to the
+    // right — up to the page margin or the nearest block beside it (so multi-column pages never collide).
+    const pageW = page.getWidth();
+    const margin = Math.min(72, Math.max(24, box.x));
+    let rightLimit = pageW - margin;
+    for (const other of sourceBlocks) {
+      if (other === src || !hasText(other) || !other.box || other.box.page !== box.page) continue;
+      const o = other.box;
+      const overlapsVertically = o.y < box.y + box.h && o.y + o.h > box.y;
+      if (overlapsVertically && o.x >= box.x + box.w - 1) rightLimit = Math.min(rightLimit, o.x - 8);
+    }
+    const availableW = Math.max(box.w, rightLimit - box.x);
+    page.drawRectangle({ x: box.x - pad, y: box.y - pad, width: availableW + pad * 2, height: box.h + pad * 2, color: rgb(1, 1, 1) });
 
     const text = dst.text;
-    const width = Math.max(box.w, 40);
+    const width = Math.max(availableW, 40);
     if (fonts.covers(text) && !opts.rtl) {
       const font = bold ? fonts.bold : fonts.regular;
       let size = box.fontSize;
