@@ -1,6 +1,7 @@
 export type ProcessingMode = "local" | "local-first" | "server";
 
 export type ToolCategory =
+  | "ai"
   | "pdf-documents"
   | "images"
   | "qr-scanning"
@@ -35,6 +36,11 @@ export const CATEGORY_MAP: Record<
   ToolCategory,
   { name: string; description: string; icon: string }
 > = {
+  ai: {
+    name: "AI Tools",
+    description: "Translate whole documents and understand any link, in your language.",
+    icon: "Sparkles",
+  },
   "pdf-documents": {
     name: "PDF & Documents",
     description: "Merge, split, compress, and convert document files securely in your browser.",
@@ -68,6 +74,89 @@ export const CATEGORY_MAP: Record<
 };
 
 export const TOOLS_REGISTRY: ToolMetadata[] = [
+  // --- AI ---
+  {
+    id: "translate",
+    slug: "translate",
+    name: "Translate",
+    category: "ai",
+    description: "Translate PDFs, Word files, scans and photos into 60+ languages — with layout and formatting kept.",
+    popular: true,
+    iconName: "Languages",
+    processingMode: "server",
+    privacyModeLabel: "AI on our server · files not stored",
+    supportedFormats: [".pdf", ".docx", ".txt", ".md", ".jpg", ".png", ".webp"],
+    maxFileSizeMB: 50,
+    seoTitle: "AI Document Translator — PDF, Word & Scans in 60+ Languages",
+    seoDescription:
+      "Translate whole documents with professional, context-aware AI. Keeps layout and formatting, reads scanned PDFs and photos, and supports Kannada, Hindi, Tamil, Telugu and all major Indian languages.",
+    faqs: [
+      {
+        question: "How is this different from ordinary machine translation?",
+        answer:
+          "Before translating, the AI reads a sample of your whole document to learn its subject, tone and key terms, and builds a glossary so the same term is translated the same way everywhere. Each part is then translated with the text around it as context, so sentences read naturally instead of word by word.",
+      },
+      {
+        question: "Will my formatting be kept?",
+        answer:
+          "For Word files, yes — only the words are replaced, so styles, fonts, tables, images, headers and footers stay exactly as they were. For text-based PDFs, “Keep original layout” writes the translation onto the original pages (text is shrunk to fit if the translation is longer). Scanned pages and photos are rebuilt in a clean, professional layout.",
+      },
+      {
+        question: "Can it read scanned documents and handwriting?",
+        answer:
+          "Yes. Pages without a text layer are read by an AI vision model, which handles printed text very well and neat handwriting reasonably well. You'll see a warning on pages that were hard to read.",
+      },
+      {
+        question: "Are my files uploaded and stored?",
+        answer:
+          "Text is extracted in your browser; only the text (and page images for scans) is sent over an encrypted connection to the AI service for translation. Nothing is stored and nothing is used to train models. Your translated files are built in your browser.",
+      },
+      {
+        question: "Which languages are supported?",
+        answer:
+          "60+ languages including all 22 scheduled Indian languages (Kannada, Hindi, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu and more), plus Tulu and major world languages. The source language is detected automatically.",
+      },
+    ],
+    relatedSlugs: ["understand", "pdf-to-word", "word-to-pdf"],
+  },
+  {
+    id: "understand",
+    slug: "understand",
+    name: "Understand",
+    category: "ai",
+    description: "Paste any link — news, article, research paper or YouTube video — and get a clear explanation in your language.",
+    popular: true,
+    iconName: "Lightbulb",
+    processingMode: "server",
+    privacyModeLabel: "AI on our server · nothing stored",
+    seoTitle: "Understand Any Link — AI Summary & Explanation in Your Language",
+    seoDescription:
+      "Paste a news article, website, research paper or YouTube video and get a clear summary, key points, names, dates and figures — explained in Kannada, Hindi, Tamil or 60+ other languages.",
+    faqs: [
+      {
+        question: "Does it really read the whole content?",
+        answer:
+          "Yes. It extracts the main text of the page (skipping menus and ads), the full text of PDFs and research papers, and the transcript of YouTube videos. Very long sources are read section by section before the final explanation is written.",
+      },
+      {
+        question: "How does it handle YouTube videos?",
+        answer:
+          "It reads the video's captions or transcript. If a video has no captions, or YouTube blocks our server, it tells you instead of guessing from the title — and you can paste the transcript yourself.",
+      },
+      {
+        question: "Can it make mistakes?",
+        answer:
+          "It's instructed to use only what's in the source and to flag opinions, unverified claims and missing parts, but AI can still misread things. For important decisions, check the original — there's a link to it on every result.",
+      },
+      {
+        question: "Why didn't a link work?",
+        answer:
+          "Pages behind a login or paywall, or sites that block automated access, can't be read. Copy the text from your browser and use “Paste text” instead.",
+      },
+    ],
+    relatedSlugs: ["translate", "word-counter", "text-formatter"],
+  },
+
   // --- PDF & DOCUMENTS ---
   {
     id: "merge-pdf",
@@ -582,6 +671,8 @@ export function getToolsByCategory(category: ToolCategory): ToolMetadata[] {
 
 /** Extra words people type that don't appear in a tool's name or description. */
 const SEARCH_ALIASES: Record<string, string> = {
+  translate: "translation translator ai language kannada hindi tamil telugu malayalam ocr scan document",
+  understand: "summary summarize summarise explain ai link url youtube video news article research paper",
   "merge-pdf": "combine join append",
   "split-pdf": "extract pages separate cut",
   "compress-pdf": "shrink reduce smaller size optimize",

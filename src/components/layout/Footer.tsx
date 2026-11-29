@@ -15,7 +15,7 @@ export function Footer() {
             </Link>
 
             <p className="text-muted dark:text-zinc-400 leading-relaxed max-w-sm font-sans">
-              Useful tools without unnecessary friction. Free, no account, no cookies, no analytics — and your files never leave your device.
+              Useful tools without unnecessary friction. Free, no account, no cookies, no analytics. Everyday tools run on your device; AI tools are clearly labelled.
             </p>
 
             <div className="pt-1">
@@ -112,7 +112,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-line dark:border-line-dark flex flex-col sm:flex-row items-center justify-between gap-4 text-muted dark:text-zinc-500">
-          <p>© {new Date().getFullYear()} NETTIE. Files are processed on your device and never uploaded.</p>
+          <p>© {new Date().getFullYear()} NETTIE. Non-AI tools process files on your device; AI tools never store your content.</p>
           <div className="flex items-center gap-4">
             <span>No Ads</span>
             <span>•</span>

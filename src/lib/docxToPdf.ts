@@ -30,7 +30,7 @@ type Block =
   | { kind: "image"; src: string; alt: string }
   | { kind: "rule" };
 
-interface Fonts {
+export interface Fonts {
   regular: PDFFont;
   bold: PDFFont;
   italic: PDFFont;
@@ -123,7 +123,7 @@ function htmlToBlocks(html: string): Block[] {
 
 // ---------- fonts ----------
 
-async function loadFonts(pdf: PDFDocumentType): Promise<Fonts> {
+export async function loadFonts(pdf: PDFDocumentType): Promise<Fonts> {
   const fontkit = (await import("@pdf-lib/fontkit")).default;
   pdf.registerFontkit(fontkit);
   const load = (name: string) =>

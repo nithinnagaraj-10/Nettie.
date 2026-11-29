@@ -16,7 +16,7 @@ export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; he
             <NettieToolmark slug={tool.slug} size="md" />
           </div>
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted dark:text-zinc-400">
-            On device
+            {tool.processingMode === "server" ? "AI" : "On device"}
           </span>
         </div>
         <div>

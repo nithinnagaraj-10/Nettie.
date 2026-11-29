@@ -22,6 +22,23 @@ export function NettieToolmark({ slug, className = "", size = "md" }: NettieTool
 
   const renderGlyph = () => {
     switch (slug) {
+      case "translate":
+        return (
+          <g>
+            <rect x="4" y="5" width="15" height="13" rx="3" strokeWidth="2" />
+            <path d="M 8,9 H 15 M 11.5,9 C 11.5,12 10,14 8,15 M 10,12 C 11,13.5 13,14.5 15,15" strokeWidth="1.6" />
+            <rect x="13" y="14" width="15" height="13" rx="3" strokeWidth="2" />
+            <path d="M 17,24 L 20.5,17 L 24,24 M 18.2,21.5 H 22.8" strokeWidth="1.6" />
+          </g>
+        );
+      case "understand":
+        return (
+          <g>
+            <path d="M 16,4 C 10.5,4 7,8 7,12.5 C 7,16 9,18 10.5,19.5 C 11.5,20.5 12,21.5 12,23 H 20 C 20,21.5 20.5,20.5 21.5,19.5 C 23,18 25,16 25,12.5 C 25,8 21.5,4 16,4 Z" strokeWidth="2" />
+            <path d="M 12.5,27 H 19.5 M 14,30 H 18" strokeWidth="2" />
+            <path d="M 13,12.5 L 15.2,14.7 L 19.5,10.4" strokeWidth="1.8" />
+          </g>
+        );
       case "merge-pdf":
         return (
           <g>

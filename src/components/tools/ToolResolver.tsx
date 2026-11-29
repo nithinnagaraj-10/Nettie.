@@ -18,6 +18,9 @@ function ToolLoading() {
 }
 
 const TOOLS: Record<string, React.ComponentType> = {
+  // AI
+  translate: dynamic(() => import("./ai/TranslateTool").then((m) => m.TranslateTool), { ssr: false, loading: ToolLoading }),
+  understand: dynamic(() => import("./ai/UnderstandTool").then((m) => m.UnderstandTool), { ssr: false, loading: ToolLoading }),
   // PDF
   "merge-pdf": dynamic(() => import("./pdf/MergePdfTool").then((m) => m.MergePdfTool), { ssr: false, loading: ToolLoading }),
   "split-pdf": dynamic(() => import("./pdf/SplitPdfTool").then((m) => m.SplitPdfTool), { ssr: false, loading: ToolLoading }),

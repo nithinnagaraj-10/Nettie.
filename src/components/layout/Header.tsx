@@ -11,10 +11,11 @@ import { cn } from "@/lib/utils";
 import { OPEN_PALETTE_EVENT } from "@/lib/events";
 
 const NAV_LINKS = [
-  { href: "/tools", label: "All Tools" },
+  { href: "/tools/translate", label: "Translate" },
+  { href: "/tools/understand", label: "Understand" },
+  { href: "/tools", label: "All Tools", exact: true },
   { href: "/history", label: "History" },
   { href: "/privacy", label: "Privacy" },
-  { href: "/pricing", label: "Free forever" },
 ];
 
 
@@ -48,10 +49,11 @@ export function Header() {
     };
   }, []);
 
-  const linkClass = (href: string) =>
+  const isActive = (l: (typeof NAV_LINKS)[number]) => ("exact" in l && l.exact ? pathname === l.href : pathname.startsWith(l.href));
+  const linkClass = (l: (typeof NAV_LINKS)[number]) =>
     cn(
       "px-3.5 py-2 rounded-xl text-xs font-semibold text-ink dark:text-ivory hover:bg-sand dark:hover:bg-zinc-800 transition-colors",
-      pathname.startsWith(href) && "bg-sand dark:bg-zinc-800"
+      isActive(l) && "bg-sand dark:bg-zinc-800"
     );
 
   return (
@@ -67,8 +69,8 @@ export function Header() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={cn("hidden md:inline-flex", linkClass(l.href))}
-                aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+                className={cn("hidden lg:inline-flex", linkClass(l))}
+                aria-current={isActive(l) ? "page" : undefined}
               >
                 {l.label}
               </Link>
@@ -90,7 +92,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuPath(isMobileMenuOpen ? null : pathname)}
-              className="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-sand dark:hover:bg-zinc-800"
+              className="lg:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-sand dark:hover:bg-zinc-800"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -104,7 +106,7 @@ export function Header() {
           <nav
             id="mobile-menu"
             aria-label="Mobile"
-            className="md:hidden border-t border-line dark:border-line-dark bg-ivory dark:bg-night px-4 py-4 space-y-2"
+            className="lg:hidden border-t border-line dark:border-line-dark bg-ivory dark:bg-night px-4 py-4 space-y-2"
           >
             {NAV_LINKS.map((l) => (
               <Link

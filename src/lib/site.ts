@@ -11,6 +11,6 @@ export const SITE = {
   url: resolveSiteUrl(),
   tagline: "Useful tools. Nothing unnecessary. Private by design.",
   description:
-    "Free, private online tools for PDFs, images, QR codes, text, calculators and code. Everything runs in your browser — your files are never uploaded.",
+    "Free, private online tools for PDFs, images, QR codes, text, calculators and code — plus AI document translation and link explanations in 60+ languages, including all major Indian languages.",
   contactEmail: "support@nettie.app",
 } as const;
