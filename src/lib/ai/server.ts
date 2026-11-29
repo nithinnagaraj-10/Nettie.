@@ -52,7 +52,7 @@ export function errorResponse(err: unknown): Response {
   }
   if (gw) {
     const msg = String(gw.message ?? "");
-    const ref = `${gw.name ?? "Gateway"}:${gw.type ?? "?"}:${gw.statusCode ?? "?"}`;
+    const ref = `${gw.name ?? "Gateway"}:${gw.type ?? "?"}:${gw.statusCode ?? "?"}:${msg.slice(0, 220)}`; // TEMP-DIAG
     console.error("[ai] gateway error", ref, msg.slice(0, 300));
     if (gw.statusCode === 401 || gw.type === "authentication_error") {
       return Response.json(
