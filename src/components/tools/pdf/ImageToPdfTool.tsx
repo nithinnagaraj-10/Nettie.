@@ -5,7 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import { Download, Images, Trash2, ArrowUp, ArrowDown, CheckCircle2, Sparkles } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
-import { formatBytes, downloadBlob } from "@/lib/utils";
+import { formatBytes, downloadFile } from "@/lib/utils";
 import { normalizeImageForPdf } from "@/lib/pdfUtils";
 
 export function ImageToPdfTool() {
@@ -68,7 +68,7 @@ export function ImageToPdfTool() {
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: "application/pdf" });
       setPdfBlob(blob);
-    } catch (err: any) {
+    } catch {
       setError("Failed to convert images to PDF. Ensure files are valid images.");
     } finally {
       setIsProcessing(false);
@@ -112,10 +112,10 @@ export function ImageToPdfTool() {
                 className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-800"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-[#F4F0E6] dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6] font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-ivory dark:bg-zinc-800 text-ink dark:text-ivory font-bold text-xs flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
-                  <Images className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C] shrink-0" />
+                  <Images className="w-4 h-4 text-gold dark:text-gold-soft shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                       {file.name}
@@ -163,8 +163,8 @@ export function ImageToPdfTool() {
       )}
 
       {pdfBlob && (
-        <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-1">
+        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -178,7 +178,7 @@ export function ImageToPdfTool() {
           <Button
             variant="primary"
             size="lg"
-            onClick={() => downloadBlob(pdfBlob, "images_converted.pdf")}
+            onClick={() => downloadFile(pdfBlob, "images_converted.pdf")}
           >
             <Download className="w-4 h-4 mr-2" /> Download PDF Document
           </Button>
@@ -186,7 +186,7 @@ export function ImageToPdfTool() {
       )}
 
       {error && (
-        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
           {error}
         </p>
       )}

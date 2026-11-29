@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NETTIE.
 
-## Getting Started
+Free, private online tools for everyday digital work — PDFs, images, QR codes, text, calculators and developer
+utilities. **Every tool runs entirely in the browser: files are never uploaded**, and there are no accounts,
+cookies or analytics.
 
-First, run the development server:
+## Tools
+
+| Category | Tools |
+| --- | --- |
+| PDF & documents | Merge, Split, Compress (lossless or image-based), PDF → Word, Word → PDF, Image → PDF, PDF → JPG/PNG, JPG → PDF |
+| Images | Compressor, Resizer, Background remover (plain backgrounds) |
+| QR | Generator (URL, text, Wi-Fi, vCard, email, phone), Scanner (upload or camera) |
+| Text | Word counter, Text formatter |
+| Calculators | GST, EMI, Percentage, Age, Unit converter |
+| Developer | JSON formatter, JSON → CSV, SQL formatter |
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) App Router, React 19, TypeScript (strict), Tailwind CSS 4
+- In-browser processing: `pdf-lib`, `pdfjs-dist`, `mammoth`, `docx`, `jszip`, `jsqr`, `qrcode`, `sql-formatter`
+- Every tool is a separately code-split chunk (`src/components/tools/ToolResolver.tsx`), so a page only downloads
+  the libraries that tool needs
+- Unit tests with Vitest for the pure logic in `src/lib`
+
+## Getting started
+
+Requires Node.js 22+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Vitest unit tests |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`predev` / `prebuild` run `scripts/sync-static-assets.mjs`, which copies the PDF.js worker and the Liberation Sans
+fonts (used by Word → PDF) from `node_modules` into `public/`, so they always match the installed versions.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```
+src/
+  app/                 routes (home, /tools, /tools/[slug], /history, policy pages, sitemap, robots, OG image)
+  components/
+    tools/             one component per tool + ToolResolver (lazy loading) + shared cards/filters
+    layout/            header, footer, command palette (Ctrl/⌘ K), theme toggle
+    ui/                buttons, upload zone, badges
+  lib/
+    tools-registry.ts  single source of truth for tool metadata, SEO copy and FAQs
+    calculators.ts     EMI / GST / age logic (tested)
+    csv.ts, qr.ts      JSON→CSV and QR payload builders (tested)
+    docxToPdf.ts       Word → PDF layout engine with Unicode support
+    image/             background removal (tested)
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Adding a tool
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Add its metadata to `TOOLS_REGISTRY` in `src/lib/tools-registry.ts`.
+2. Create the component in `src/components/tools/<category>/`.
+3. Register it in `ToolResolver.tsx`. The page, sitemap entry and search all pick it up automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL used in metadata, sitemap and robots. Optional on Vercel, which provides `VERCEL_PROJECT_PRODUCTION_URL` automatically. |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deployed on Vercel from the `main` branch. Security headers (CSP, frame and referrer policies, camera permission)
+are set in `next.config.ts`. CI (`.github/workflows/ci.yml`) runs lint, type-check, tests, build and a dependency
+audit on every push and pull request.

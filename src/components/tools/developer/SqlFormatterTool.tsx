@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { format as formatSql } from "sql-formatter";
-import { Database, Copy, Check, Download, RotateCcw } from "lucide-react";
+import { format as formatSql, type SqlLanguage } from "sql-formatter";
+import { Database, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function SqlFormatterTool() {
   const [sqlInput, setSqlInput] = useState<string>(
     "SELECT u.id, u.name, u.email, count(o.id) as total_orders FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.status = 'active' GROUP BY u.id HAVING total_orders > 5 ORDER BY total_orders DESC LIMIT 10;"
   );
-  const [dialect, setDialect] = useState<any>("sql");
+  const [dialect, setDialect] = useState<SqlLanguage>("sql");
   const [keywordCase, setKeywordCase] = useState<"upper" | "lower">("upper");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function SqlFormatterTool() {
         keywordCase: keywordCase,
       });
       setSqlInput(formatted);
-    } catch (err: any) {
+    } catch {
       setError("Failed to format SQL statement. Check query syntax.");
     }
   };
@@ -32,7 +32,7 @@ export function SqlFormatterTool() {
     try {
       const minified = sqlInput.replace(/\s+/g, " ").trim();
       setSqlInput(minified);
-    } catch (err) {
+    } catch {
       setError("Failed to minify SQL.");
     }
   };
@@ -57,7 +57,7 @@ export function SqlFormatterTool() {
             </Button>
             <select
               value={dialect}
-              onChange={(e) => setDialect(e.target.value)}
+              onChange={(e) => setDialect(e.target.value as SqlLanguage)}
               className="h-8 px-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 text-xs font-medium"
             >
               <option value="sql">Standard SQL</option>
@@ -68,7 +68,7 @@ export function SqlFormatterTool() {
             </select>
             <select
               value={keywordCase}
-              onChange={(e) => setKeywordCase(e.target.value as any)}
+              onChange={(e) => setKeywordCase(e.target.value as "upper" | "lower")}
               className="h-8 px-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 text-xs font-medium"
             >
               <option value="upper">UPPERCASE Keywords</option>
@@ -78,7 +78,7 @@ export function SqlFormatterTool() {
 
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={handleCopy}>
-              {copied ? <Check className="w-4 h-4 mr-1 text-[#9E8A63] dark:text-[#D4C39C]" /> : <Copy className="w-4 h-4 mr-1" />}
+              {copied ? <Check className="w-4 h-4 mr-1 text-gold dark:text-gold-soft" /> : <Copy className="w-4 h-4 mr-1" />}
               {copied ? "Copied" : "Copy Query"}
             </Button>
           </div>
@@ -89,12 +89,12 @@ export function SqlFormatterTool() {
           rows={12}
           value={sqlInput}
           onChange={(e) => setSqlInput(e.target.value)}
-          className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6] leading-relaxed"
+          className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory leading-relaxed"
           placeholder="Paste SQL queries here..."
         />
 
         {error && (
-          <p className="text-xs text-red-500 font-medium bg-red-50 dark:bg-red-950/40 p-3 rounded-xl border border-red-200 dark:border-red-900">
+          <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium bg-red-50 dark:bg-red-950/40 p-3 rounded-xl border border-red-200 dark:border-red-900">
             {error}
           </p>
         )}

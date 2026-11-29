@@ -5,7 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import { Download, FileText, CheckCircle2, Scissors } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
-import { formatBytes, downloadBlob, readFileAsArrayBuffer } from "@/lib/utils";
+import { formatBytes, downloadFile, readFileAsArrayBuffer } from "@/lib/utils";
 
 export function SplitPdfTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -28,7 +28,7 @@ export function SplitPdfTool() {
       const pages = pdf.getPageCount();
       setPageCount(pages);
       setRangeInput(`1-${pages}`);
-    } catch (err) {
+    } catch {
       setError("Failed to load PDF file.");
     }
   };
@@ -86,7 +86,7 @@ export function SplitPdfTool() {
           blob,
         },
       ]);
-    } catch (err: any) {
+    } catch {
       setError("An error occurred while splitting the PDF.");
     } finally {
       setIsProcessing(false);
@@ -108,13 +108,13 @@ export function SplitPdfTool() {
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6]">
+              <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink dark:text-ivory">
                 <FileText className="w-6 h-6" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">{file.name}</p>
                 <p className="text-xs text-zinc-500">
-                  Total Pages: <span className="font-bold text-[#9E8A63] dark:text-[#D4C39C]">{pageCount}</span> • {formatBytes(file.size)}
+                  Total Pages: <span className="font-bold text-gold dark:text-gold-soft">{pageCount}</span> • {formatBytes(file.size)}
                 </p>
               </div>
             </div>
@@ -131,15 +131,15 @@ export function SplitPdfTool() {
           </div>
 
           <div className="space-y-4 pt-2">
-            <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="splitpdf-specify-page-range-e-g-1-3-5-8-1" className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
               Specify Page Range (e.g. 1-3, 5, 8-10)
             </label>
-            <input
+            <input id="splitpdf-specify-page-range-e-g-1-3-5-8-1"
               type="text"
               value={rangeInput}
               onChange={(e) => setRangeInput(e.target.value)}
               placeholder="1-3, 5, 7-10"
-              className="w-full h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+              className="w-full h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
             />
           </div>
 
@@ -156,8 +156,8 @@ export function SplitPdfTool() {
       )}
 
       {resultBlobs.length > 0 && (
-        <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-1">
+        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -165,7 +165,7 @@ export function SplitPdfTool() {
               PDF Split Successfully!
             </h4>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-              Extracted <span className="font-bold text-[#9E8A63] dark:text-[#D4C39C]">{resultBlobs.length}</span> individual document parts.
+              Extracted <span className="font-bold text-gold dark:text-gold-soft">{resultBlobs.length}</span> individual document parts.
             </p>
           </div>
 
@@ -175,7 +175,7 @@ export function SplitPdfTool() {
               size="lg"
               onClick={() => {
                 resultBlobs.forEach((sf) => {
-                  downloadBlob(sf.blob, sf.name);
+                  downloadFile(sf.blob, sf.name);
                 });
               }}
             >
@@ -186,7 +186,7 @@ export function SplitPdfTool() {
       )}
 
       {error && (
-        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
           {error}
         </p>
       )}

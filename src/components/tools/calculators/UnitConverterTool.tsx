@@ -92,8 +92,8 @@ export function UnitConverterTool() {
   return (
     <div className="space-y-6">
       {/* Category selector */}
-      <div className="bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] rounded-2xl p-6 shadow-2xs space-y-4">
-        <label className="block text-xs font-bold text-[#141517] dark:text-[#F4F0E6]">
+      <div className="bg-white dark:bg-coal border border-line dark:border-line-dark rounded-2xl p-6 shadow-2xs space-y-4">
+        <label className="block text-xs font-bold text-ink dark:text-ivory">
           Conversion Category
         </label>
         <div className="flex flex-wrap gap-2">
@@ -108,11 +108,11 @@ export function UnitConverterTool() {
             <button
               key={cat.id}
               type="button"
-              onClick={() => handleCategoryChange(cat.id as any)}
+              onClick={() => handleCategoryChange(cat.id as UnitCategory)}
               className={`px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${
                 category === cat.id
-                  ? "border-[#141517] dark:border-[#F4F0E6] bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] font-bold shadow-2xs"
-                  : "border-[#E2DDD0] dark:border-[#25272D] text-zinc-600 dark:text-zinc-400 hover:bg-[#F4F0E6]/50 dark:hover:bg-zinc-800/50"
+                  ? "border-ink dark:border-ivory bg-ink dark:bg-ivory text-white dark:text-ink font-bold shadow-2xs"
+                  : "border-line dark:border-line-dark text-zinc-600 dark:text-zinc-400 hover:bg-ivory/50 dark:hover:bg-zinc-800/50"
               }`}
             >
               {cat.label}
@@ -122,22 +122,22 @@ export function UnitConverterTool() {
       </div>
 
       {/* Converter Panel */}
-      <div className="bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] rounded-2xl p-6 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div className="bg-white dark:bg-coal border border-line dark:border-line-dark rounded-2xl p-6 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         {/* From Input */}
         <div className="md:col-span-5 space-y-2">
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="unitconverter-from-1" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             From
           </label>
-          <input
+          <input id="unitconverter-from-1"
             type="number"
             value={fromValue}
             onChange={(e) => setFromValue(Number(e.target.value))}
-            className="w-full h-12 px-4 rounded-xl border border-[#E2DDD0] dark:border-[#25272D] bg-[#F4F0E6]/40 dark:bg-zinc-800 text-base font-bold font-mono text-[#141517] dark:text-[#F4F0E6]"
+            className="w-full h-12 px-4 rounded-xl border border-line dark:border-line-dark bg-ivory/40 dark:bg-zinc-800 text-base font-bold font-mono text-ink dark:text-ivory"
           />
           <select
             value={fromUnit}
             onChange={(e) => setFromUnit(e.target.value)}
-            className="w-full h-10 px-3 rounded-xl border border-[#E2DDD0] dark:border-[#25272D] bg-[#F4F0E6]/40 dark:bg-zinc-800 text-xs font-semibold text-[#141517] dark:text-[#F4F0E6]"
+            className="w-full h-10 px-3 rounded-xl border border-line dark:border-line-dark bg-ivory/40 dark:bg-zinc-800 text-xs font-semibold text-ink dark:text-ivory"
           >
             {units.map((u) => (
               <option key={u} value={u}>
@@ -156,7 +156,7 @@ export function UnitConverterTool() {
               setFromUnit(toUnit);
               setToUnit(temp);
             }}
-            className="p-3 rounded-2xl bg-[#EFEBE0] dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6] hover:scale-110 transition-transform"
+            className="p-3 rounded-2xl bg-sand dark:bg-zinc-800 text-ink dark:text-ivory hover:scale-110 transition-transform"
           >
             <ArrowLeftRight className="w-5 h-5" />
           </button>
@@ -164,16 +164,16 @@ export function UnitConverterTool() {
 
         {/* To Output */}
         <div className="md:col-span-5 space-y-2">
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="unitconverter-to-2" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             To
           </label>
-          <div className="w-full h-12 px-4 rounded-xl border border-[#E2DDD0] dark:border-[#25272D] bg-[#F4F0E6]/60 dark:bg-zinc-800/80 text-base font-bold font-mono text-[#141517] dark:text-[#F4F0E6] flex items-center">
+          <div className="w-full h-12 px-4 rounded-xl border border-line dark:border-line-dark bg-ivory/60 dark:bg-zinc-800/80 text-base font-bold font-mono text-ink dark:text-ivory flex items-center">
             {toValue.toLocaleString(undefined, { maximumFractionDigits: 6 })}
           </div>
-          <select
+          <select id="unitconverter-to-2"
             value={toUnit}
             onChange={(e) => setToUnit(e.target.value)}
-            className="w-full h-10 px-3 rounded-xl border border-[#E2DDD0] dark:border-[#25272D] bg-[#F4F0E6]/40 dark:bg-zinc-800 text-xs font-semibold text-[#141517] dark:text-[#F4F0E6]"
+            className="w-full h-10 px-3 rounded-xl border border-line dark:border-line-dark bg-ivory/40 dark:bg-zinc-800 text-xs font-semibold text-ink dark:text-ivory"
           >
             {units.map((u) => (
               <option key={u} value={u}>

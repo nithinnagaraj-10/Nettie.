@@ -15,9 +15,9 @@ export function ProcessingState({
   progress,
 }: ProcessingStateProps) {
   return (
-    <div className="p-8 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-5">
-      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517]">
-        <Loader2 className="w-7 h-7 animate-spin" />
+    <div role="status" aria-live="polite" className="p-8 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-5">
+      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink">
+        <Loader2 className="w-7 h-7 animate-spin" aria-hidden="true" />
       </div>
 
       <div className="space-y-1.5">
@@ -29,9 +29,15 @@ export function ProcessingState({
 
       {progress !== undefined && (
         <div className="space-y-1.5">
-          <div className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
+          <div
+            className="h-2 w-full rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress)}
+          >
             <div
-              className="h-full rounded-full bg-[#141517] dark:bg-[#F4F0E6] transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-ink dark:bg-ivory transition-all duration-500 ease-out"
               style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
             />
           </div>

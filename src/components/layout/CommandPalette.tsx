@@ -1,28 +1,10 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, X, FileText, Image as ImageIcon, QrCode, Type, Calculator, Code, CheckCircle2 } from "lucide-react";
-import { TOOLS_REGISTRY, ToolMetadata } from "@/lib/tools-registry";
-
-function getToolCategoryIcon(category: string) {
-  switch (category) {
-    case "pdf-documents":
-      return <FileText className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    case "images":
-      return <ImageIcon className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    case "qr-scanning":
-      return <QrCode className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    case "text":
-      return <Type className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    case "calculators":
-      return <Calculator className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    case "developer":
-      return <Code className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-    default:
-      return <FileText className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />;
-  }
-}
+import { Search, ArrowRight, X } from "lucide-react";
+import { searchTools } from "@/lib/tools-registry";
+import { NettieToolmark } from "@/components/ui/NettieToolmark";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -30,137 +12,144 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
+  if (!isOpen) return null;
+  // Mounting a fresh panel each time resets the query and selection without effects.
+  return <PalettePanel onClose={onClose} />;
+}
+
+function PalettePanel({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const listId = useId();
 
-  const filteredTools = TOOLS_REGISTRY.filter(
-    (tool) =>
-      tool.name.toLowerCase().includes(query.toLowerCase()) ||
-      tool.description.toLowerCase().includes(query.toLowerCase()) ||
-      tool.category.toLowerCase().includes(query.toLowerCase())
-  );
+  const results = useMemo(() => searchTools(query), [query]);
+  const activeIndex = Math.min(selectedIndex, Math.max(results.length - 1, 0));
 
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-      setQuery("");
-      setSelectedIndex(0);
-    }
-  }, [isOpen]);
+  const go = (slug: string) => {
+    router.push(`/tools/${slug}`);
+    onClose();
+  };
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
-
-      if (e.key === "Escape") {
-        onClose();
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setSelectedIndex((prev) => (prev < filteredTools.length - 1 ? prev + 1 : 0));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setSelectedIndex((prev) => (prev > 0 ? prev - 1 : filteredTools.length - 1));
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        if (filteredTools[selectedIndex]) {
-          router.push(`/tools/${filteredTools[selectedIndex].slug}`);
-          onClose();
-        }
-      }
+    inputRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
+  }, []);
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, filteredTools, selectedIndex, router, onClose]);
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-index="${activeIndex}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex]);
 
-  if (!isOpen) return null;
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSelectedIndex(results.length ? (activeIndex + 1) % results.length : 0);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSelectedIndex(results.length ? (activeIndex - 1 + results.length) % results.length : 0);
+    } else if (e.key === "Enter" && results[activeIndex]) {
+      e.preventDefault();
+      go(results[activeIndex].slug);
+    }
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-        {/* Search Header */}
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-xs"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search tools"
+        onKeyDown={onKeyDown}
+        className="relative w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+      >
         <div className="relative flex items-center px-4 border-b border-zinc-200 dark:border-zinc-800">
-          <Search className="w-5 h-5 text-zinc-400 shrink-0" />
+          <Search className="w-5 h-5 text-zinc-400 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-activedescendant={results[activeIndex] ? `${listId}-${activeIndex}` : undefined}
+            aria-label="Search tools"
             placeholder="Search any tool (e.g. merge pdf, compress image, emi, json)..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full h-14 pl-3 pr-10 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndex(0);
+            }}
+            className="w-full h-14 px-3 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
           />
           <button
+            type="button"
             onClick={onClose}
-            className="absolute right-4 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-lg"
+            aria-label="Close search"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Results List */}
-        <div className="overflow-y-auto p-2 divide-y divide-zinc-100 dark:divide-zinc-800/50 flex-1">
-          {filteredTools.length === 0 ? (
-            <div className="py-12 text-center text-zinc-500 dark:text-zinc-400 text-sm">
-              No matching tools found for &quot;{query}&quot;
-            </div>
-          ) : (
-            filteredTools.map((tool, idx) => {
-              const isSelected = idx === selectedIndex;
+        {results.length === 0 ? (
+          <div className="py-12 text-center text-zinc-500 dark:text-zinc-400 text-sm" role="status">
+            No matching tools found for &quot;{query}&quot;
+          </div>
+        ) : (
+          <ul ref={listRef} id={listId} role="listbox" aria-label="Tools" className="overflow-y-auto p-2 flex-1">
+            {results.map((tool, idx) => {
+              const isSelected = idx === activeIndex;
               return (
-                <div
+                <li
                   key={tool.id}
-                  onClick={() => {
-                    router.push(`/tools/${tool.slug}`);
-                    onClose();
-                  }}
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-colors ${isSelected
+                  id={`${listId}-${idx}`}
+                  data-index={idx}
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => go(tool.slug)}
+                  onMouseMove={() => idx !== activeIndex && setSelectedIndex(idx)}
+                  className={`flex items-center justify-between gap-3 p-3 rounded-xl cursor-pointer transition-colors ${
+                    isSelected
                       ? "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100"
-                      : "hover:bg-zinc-50 dark:hover:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300"
-                    }`}
+                      : "text-zinc-700 dark:text-zinc-300"
+                  }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-[#eee7db] dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100">
-                      {getToolCategoryIcon(tool.category)}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2 rounded-lg bg-ivory dark:bg-zinc-800 shrink-0">
+                      <NettieToolmark slug={tool.slug} size="sm" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm">{tool.name}</span>
-                      </div>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                        {tool.description}
-                      </p>
+                    <div className="min-w-0">
+                      <span className="font-semibold text-sm">{tool.name}</span>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">{tool.description}</p>
                     </div>
                   </div>
-                  <ArrowRight className={`w-4 h-4 transition-transform ${isSelected ? "translate-x-1 text-zinc-900 dark:text-zinc-100" : "opacity-30"}`} />
-                </div>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className={`w-4 h-4 shrink-0 transition-transform ${isSelected ? "translate-x-1" : "opacity-30"}`}
+                  />
+                </li>
               );
-            })
-          )}
-        </div>
+            })}
+          </ul>
+        )}
 
-        {/* Footer shortcuts */}
-        <div className="px-4 py-3 bg-zinc-50 dark:bg-zinc-950/80 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-[10px]">↑↓</kbd> Navigate
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-[10px]">↵</kbd> Select
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-[10px]">ESC</kbd> Close
-            </span>
-          </div>
-          <div className="flex items-center gap-1 text-[#9E8A63] dark:text-[#D4C39C] font-medium">
-            <CheckCircle2 className="w-3.5 h-3.5" /> 100% Private Engine
-          </div>
+        <div className="hidden sm:flex items-center gap-4 px-4 py-2.5 border-t border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500">
+          <span><kbd className="font-mono">↑↓</kbd> navigate</span>
+          <span><kbd className="font-mono">Enter</kbd> open</span>
+          <span><kbd className="font-mono">Esc</kbd> close</span>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Download, Sliders, CheckCircle2, Image as ImageIcon } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
-import { formatBytes, readFileAsDataURL } from "@/lib/utils";
+import { baseName, downloadFile, formatBytes, loadImage, readFileAsDataURL } from "@/lib/utils";
 
 export function ImageCompressorTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -29,33 +29,31 @@ export function ImageCompressorTool() {
     setError(null);
 
     try {
-      const dataUrl = await readFileAsDataURL(file);
-      const img = new Image();
-      img.src = dataUrl;
-
-      await new Promise((resolve) => (img.onload = resolve));
-
+      const img = await loadImage(await readFileAsDataURL(file));
       const canvas = document.createElement("canvas");
-      canvas.width = img.width;
-      canvas.height = img.height;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
       const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Could not get canvas context");
+      if (!ctx) throw new Error("Your browser couldn't create a drawing canvas.");
 
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // JPEG has no transparency: flatten onto white. PNG/WebP keep their alpha channel.
+      if (targetFormat === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       ctx.drawImage(img, 0, 0);
 
-      const outputQuality = quality / 100;
-      const resultDataUrl = canvas.toDataURL(targetFormat, outputQuality);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, targetFormat, quality / 100));
+      if (!blob) throw new Error("This browser can't encode that format. Try JPEG.");
+      if (targetFormat === "image/webp" && blob.type !== "image/webp") {
+        throw new Error("This browser can't create WebP images. Choose JPEG or PNG instead.");
+      }
 
-      // Estimate byte length from base64
-      const head = `data:${targetFormat};base64,`;
-      const sizeInBytes = Math.round((resultDataUrl.length - head.length) * 3 / 4);
-
+      const resultDataUrl = await readFileAsDataURL(new File([blob], "out", { type: blob.type }));
       setCompressedDataUrl(resultDataUrl);
-      setCompressedSize(sizeInBytes);
-    } catch (err: any) {
-      setError("Failed to compress image file.");
+      setCompressedSize(blob.size);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to compress this image.");
     } finally {
       setIsProcessing(false);
     }
@@ -80,7 +78,7 @@ export function ImageCompressorTool() {
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6]">
+              <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink dark:text-ivory">
                 <ImageIcon className="w-6 h-6" />
               </div>
               <div>
@@ -105,35 +103,35 @@ export function ImageCompressorTool() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label htmlFor="imagecompressor-quality-level-1" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                   Quality Level
                 </label>
-                <span className="text-xs font-bold text-[#9E8A63] dark:text-[#D4C39C]">
+                <span className="text-xs font-bold text-gold dark:text-gold-soft">
                   {quality}%
                 </span>
               </div>
-              <input
+              <input id="imagecompressor-quality-level-1"
                 type="range"
                 min="10"
                 max="100"
                 value={quality}
                 onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#141517] dark:accent-[#D4C39C]"
+                className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ink dark:accent-gold-soft"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+              <label htmlFor="imagecompressor-output-format-2" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                 Output Format
               </label>
-              <select
+              <select id="imagecompressor-output-format-2"
                 value={targetFormat}
-                onChange={(e) => setTargetFormat(e.target.value as any)}
+                onChange={(e) => setTargetFormat(e.target.value as typeof targetFormat)}
                 className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs"
               >
                 <option value="image/jpeg">JPEG (.jpg)</option>
                 <option value="image/webp">WebP (.webp)</option>
-                <option value="image/png">PNG (.png)</option>
+                <option value="image/png">PNG (.png) — lossless, quality slider has no effect</option>
               </select>
             </div>
           </div>
@@ -151,26 +149,32 @@ export function ImageCompressorTool() {
       )}
 
       {compressedDataUrl && file && (
-        <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-1">
+        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
             <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-              Image Compressed Successfully!
+              Image compressed
             </h4>
             <div className="flex items-center justify-center gap-4 text-xs mt-2">
               <span className="text-zinc-500 line-through">Original: {formatBytes(file.size)}</span>
-              <span className="font-bold text-[#9E8A63] dark:text-[#D4C39C]">
+              <span className="font-bold text-gold dark:text-gold-soft">
                 Compressed: {formatBytes(compressedSize)}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] font-bold">
-                -{reductionPercent}% Reduction
+              <span className="px-2 py-0.5 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink font-bold">
+                -{reductionPercent}%
               </span>
             </div>
+            {compressedSize >= file.size && (
+              <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-2">
+                The result isn&apos;t smaller than your original — it&apos;s probably already well compressed. Try a lower quality or JPEG/WebP.
+              </p>
+            )}
           </div>
 
           <div className="flex justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local data:/blob: preview, nothing to optimise */}
             <img
               src={compressedDataUrl}
               alt="Compressed preview"
@@ -183,10 +187,7 @@ export function ImageCompressorTool() {
             size="lg"
             onClick={() => {
               const ext = targetFormat.split("/")[1];
-              const a = document.createElement("a");
-              a.href = compressedDataUrl;
-              a.download = `compressed_${file.name.split(".")[0]}.${ext}`;
-              a.click();
+              downloadFile(compressedDataUrl, `${baseName(file.name)}-compressed.${ext}`);
             }}
           >
             <Download className="w-4 h-4 mr-2" /> Download Compressed Image
@@ -195,7 +196,7 @@ export function ImageCompressorTool() {
       )}
 
       {error && (
-        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
           {error}
         </p>
       )}

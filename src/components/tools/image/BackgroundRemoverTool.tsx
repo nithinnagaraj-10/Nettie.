@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, Sparkles, CheckCircle2, ShieldCheck, Image as ImageIcon, Sliders } from "lucide-react";
+import { Download, Sparkles, CheckCircle2, ShieldCheck, Image as ImageIcon } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
-import { formatBytes, readFileAsDataURL } from "@/lib/utils";
+import { baseName, downloadFile, formatBytes, loadImage, readFileAsDataURL } from "@/lib/utils";
+import { removeBackground } from "@/lib/image/removeBackground";
 
 type BgReplacementMode = "transparent" | "white" | "black" | "custom";
 
@@ -16,6 +17,7 @@ export function BackgroundRemoverTool() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [resultDataUrl, setResultDataUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
 
   const handleFileSelected = (files: File[]) => {
     if (!files[0]) return;
@@ -28,81 +30,44 @@ export function BackgroundRemoverTool() {
     if (!file) return;
     setIsProcessing(true);
     setError(null);
+    setWarning(null);
 
     try {
-      const dataUrl = await readFileAsDataURL(file);
-      const img = new Image();
-      img.src = dataUrl;
-      await new Promise((resolve) => (img.onload = resolve));
-
+      const img = await loadImage(await readFileAsDataURL(file));
       const canvas = document.createElement("canvas");
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas failure");
-
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) throw new Error("Your browser couldn't create a drawing canvas.");
       ctx.drawImage(img, 0, 0);
 
+      // Let the "processing" state paint before the CPU-heavy loop.
+      await new Promise((r) => setTimeout(r, 30));
+
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imageData.data;
-
-      // Sample multi-corner background colors (top-left, top-right, bottom-left)
-      const samples = [
-        [data[0], data[1], data[2]],
-        [data[(canvas.width - 1) * 4], data[(canvas.width - 1) * 4 + 1], data[(canvas.width - 1) * 4 + 2]],
-        [data[(canvas.height - 1) * canvas.width * 4], data[(canvas.height - 1) * canvas.width * 4 + 1], data[(canvas.height - 1) * canvas.width * 4 + 2]],
-      ];
-
-      const smoothBand = 30;
-
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-
-        // Find minimum distance to any corner background sample
-        let minDist = Infinity;
-        for (const [sR, sG, sB] of samples) {
-          const dist = Math.sqrt(
-            Math.pow(r - sR, 2) + Math.pow(g - sG, 2) + Math.pow(b - sB, 2)
-          );
-          if (dist < minDist) minDist = dist;
-        }
-
-        if (minDist < tolerance) {
-          data[i + 3] = 0; // set fully transparent
-        } else if (minDist < tolerance + smoothBand) {
-          data[i + 3] = Math.round(((minDist - tolerance) / smoothBand) * 255); // smooth alpha edge
-        }
-      }
-
+      const removed = removeBackground(imageData.data, canvas.width, canvas.height, { tolerance });
       ctx.putImageData(imageData, 0, 0);
 
-      // Apply background color replacement if requested
-      if (bgMode !== "transparent") {
-        const outCanvas = document.createElement("canvas");
-        outCanvas.width = canvas.width;
-        outCanvas.height = canvas.height;
-        const outCtx = outCanvas.getContext("2d");
-        if (outCtx) {
-          outCtx.fillStyle =
-            bgMode === "white"
-              ? "#ffffff"
-              : bgMode === "black"
-              ? "#000000"
-              : customColor;
-          outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
-          outCtx.drawImage(canvas, 0, 0);
-          setResultDataUrl(outCanvas.toDataURL("image/png"));
-          setIsProcessing(false);
-          return;
-        }
+      if (removed < 0.01) {
+        setWarning("Almost nothing was removed. Try raising the sensitivity, or use an image with a plainer background.");
+      } else if (removed > 0.95) {
+        setWarning("Almost everything was removed. Try lowering the sensitivity.");
       }
 
-      const transparentDataUrl = canvas.toDataURL("image/png");
-      setResultDataUrl(transparentDataUrl);
-    } catch (err: any) {
-      setError("Failed to process background removal for image.");
+      let out = canvas;
+      if (bgMode !== "transparent") {
+        out = document.createElement("canvas");
+        out.width = canvas.width;
+        out.height = canvas.height;
+        const outCtx = out.getContext("2d");
+        if (!outCtx) throw new Error("Your browser couldn't create a drawing canvas.");
+        outCtx.fillStyle = bgMode === "white" ? "#ffffff" : bgMode === "black" ? "#000000" : customColor;
+        outCtx.fillRect(0, 0, out.width, out.height);
+        outCtx.drawImage(canvas, 0, 0);
+      }
+      setResultDataUrl(out.toDataURL("image/png"));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to process this image.");
     } finally {
       setIsProcessing(false);
     }
@@ -148,31 +113,33 @@ export function BackgroundRemoverTool() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  Cutout Sensitivity Tolerance
+                <label htmlFor="bg-tolerance" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Sensitivity
                 </label>
-                <span className="text-xs font-bold text-[#9E8A63] dark:text-[#D4C39C]">
+                <span className="text-xs font-bold text-gold dark:text-gold-soft">
                   {tolerance}
                 </span>
               </div>
               <input
+                id="bg-tolerance"
                 type="range"
                 min="10"
-                max="120"
+                max="160"
                 value={tolerance}
                 onChange={(e) => setTolerance(Number(e.target.value))}
-                className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#141517] dark:accent-[#D4C39C]"
+                className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ink dark:accent-gold-soft"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                Background Output
+              <label htmlFor="bg-output" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                Background output
               </label>
               <div className="flex gap-2">
                 <select
+                  id="bg-output"
                   value={bgMode}
-                  onChange={(e) => setBgMode(e.target.value as any)}
+                  onChange={(e) => setBgMode(e.target.value as BgReplacementMode)}
                   className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs"
                 >
                   <option value="transparent">Transparent PNG</option>
@@ -185,6 +152,7 @@ export function BackgroundRemoverTool() {
                     type="color"
                     value={customColor}
                     onChange={(e) => setCustomColor(e.target.value)}
+                    aria-label="Custom background colour"
                     className="w-12 h-10 rounded-xl border border-zinc-300 dark:border-zinc-700 cursor-pointer"
                   />
                 )}
@@ -193,13 +161,13 @@ export function BackgroundRemoverTool() {
           </div>
 
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-gold dark:text-gold-soft shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-zinc-800 dark:text-zinc-200">
-                100% Local Canvas & Multi-Corner Matting
+                Best for plain backgrounds
               </p>
               <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                Processed locally inside your browser memory. Photos are never uploaded to any external server.
+                Works great on product shots, logos, signatures and studio photos. The background colour is detected from the image edges and removed on your device — nothing is uploaded. Busy outdoor scenes need an AI tool.
               </p>
             </div>
           </div>
@@ -211,19 +179,19 @@ export function BackgroundRemoverTool() {
             isLoading={isProcessing}
             className="w-full"
           >
-            <Sparkles className="w-4 h-4 mr-2" /> Remove Background Now
+            <Sparkles className="w-4 h-4 mr-2" /> Remove background
           </Button>
         </div>
       )}
 
       {resultDataUrl && (
-        <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-1">
+        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
             <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-              Background Removal Complete!
+              Background removed
             </h4>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Ready for download
@@ -241,10 +209,11 @@ export function BackgroundRemoverTool() {
               backgroundPosition: "0 0, 8px 8px",
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- local data:/blob: preview, nothing to optimise */}
             <img
               src={resultDataUrl}
-              alt="Processed result"
-              className="max-h-60 object-contain drop-shadow-lg"
+              alt="Image with background removed"
+              className="max-h-72 object-contain drop-shadow-lg"
             />
           </div>
 
@@ -252,19 +221,22 @@ export function BackgroundRemoverTool() {
             variant="primary"
             size="lg"
             onClick={() => {
-              const a = document.createElement("a");
-              a.href = resultDataUrl;
-              a.download = `removed_bg_${file?.name.split(".")[0]}.png`;
-              a.click();
+              downloadFile(resultDataUrl, `${baseName(file?.name ?? "image")}-no-bg.png`);
             }}
           >
-            <Download className="w-4 h-4 mr-2" /> Download Image Result
+            <Download className="w-4 h-4 mr-2" /> Download PNG
           </Button>
         </div>
       )}
 
+      {warning && (
+        <p role="status" className="text-xs text-amber-700 dark:text-amber-300 font-medium text-center bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl">
+          {warning}
+        </p>
+      )}
+
       {error && (
-        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
           {error}
         </p>
       )}

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { UploadCloud, File, AlertCircle } from "lucide-react";
-import { cn, formatBytes } from "@/lib/utils";
+import React, { useId, useRef, useState } from "react";
+import { UploadCloud, AlertCircle } from "lucide-react";
+import { cn, fileMatchesAccept } from "@/lib/utils";
 
 interface UploadZoneProps {
   accept?: string;
@@ -12,6 +12,17 @@ interface UploadZoneProps {
   label?: string;
   sublabel?: string;
   className?: string;
+}
+
+/** Human-friendly list of extensions from an accept string, e.g. "PDF, DOCX". */
+function describeAccept(accept?: string) {
+  if (!accept) return "all standard formats";
+  const exts = accept
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => s.startsWith("."))
+    .map((s) => s.slice(1).toUpperCase());
+  return exts.length ? Array.from(new Set(exts)).join(", ") : "supported files";
 }
 
 export function UploadZone({
@@ -26,59 +37,67 @@ export function UploadZone({
   const [isDragOver, setIsDragOver] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const hintId = useId();
+  const errorId = useId();
 
   const processFiles = (filesList: FileList | null) => {
     if (!filesList || filesList.length === 0) return;
     setErrorMsg(null);
 
-    const validFiles: File[] = [];
     const maxSizeBytes = maxSizeMB * 1024 * 1024;
+    const candidates = multiple ? Array.from(filesList) : [filesList[0]];
+    const valid: File[] = [];
+    const problems: string[] = [];
 
-    for (let i = 0; i < filesList.length; i++) {
-      const file = filesList[i];
-      if (file.size > maxSizeBytes) {
-        setErrorMsg(`File "${file.name}" exceeds the maximum limit of ${maxSizeMB}MB.`);
-        return;
-      }
-      validFiles.push(file);
+    for (const file of candidates) {
+      if (!fileMatchesAccept(file, accept)) problems.push(`"${file.name}" isn't a supported file type (${describeAccept(accept)}).`);
+      else if (file.size > maxSizeBytes) problems.push(`"${file.name}" is larger than the ${maxSizeMB}MB limit.`);
+      else if (file.size === 0) problems.push(`"${file.name}" is empty.`);
+      else valid.push(file);
     }
 
-    if (validFiles.length > 0) {
-      onFilesSelected(multiple ? validFiles : [validFiles[0]]);
-    }
+    if (problems.length) setErrorMsg(problems.join(" "));
+    if (valid.length) onFilesSelected(valid);
+    // Allow choosing the same file again later.
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragOver(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragOver(false);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragOver(false);
-    processFiles(e.dataTransfer.files);
-  };
+  const openPicker = () => fileInputRef.current?.click();
 
   return (
     <div className={cn("w-full", className)}>
       <div
-        onClick={() => fileInputRef.current?.click()}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
+        role="button"
+        tabIndex={0}
+        aria-describedby={errorMsg ? `${hintId} ${errorId}` : hintId}
+        onClick={openPicker}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPicker();
+          }
+        }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDragOver(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDragOver(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDragOver(false);
+          processFiles(e.dataTransfer.files);
+        }}
         className={cn(
           "relative flex flex-col items-center justify-center p-8 sm:p-12 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-200 text-center select-none",
           isDragOver
-            ? "border-[#141517] dark:border-zinc-300 bg-[#eee7db]/40 dark:bg-zinc-800/40 scale-[1.01]"
-            : "border-[#e6dfd3] dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/40 hover:border-zinc-400 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/80"
+            ? "border-ink dark:border-zinc-300 bg-sand/60 dark:bg-zinc-800/40 scale-[1.01]"
+            : "border-line dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/40 hover:border-zinc-400 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/80"
         )}
       >
         <input
@@ -88,25 +107,29 @@ export function UploadZone({
           multiple={multiple}
           onChange={(e) => processFiles(e.target.files)}
           className="hidden"
+          tabIndex={-1}
+          aria-hidden="true"
         />
 
-        <div className="w-16 h-16 mb-4 rounded-2xl bg-[#eee7db] dark:bg-[#252730] flex items-center justify-center text-zinc-900 dark:text-zinc-100 shadow-inner group-hover:scale-105 transition-transform">
-          <UploadCloud className="w-8 h-8 text-zinc-800 dark:text-zinc-200" />
+        <div className="w-16 h-16 mb-4 rounded-2xl bg-sand dark:bg-zinc-800 flex items-center justify-center shadow-inner">
+          <UploadCloud className="w-8 h-8 text-zinc-800 dark:text-zinc-200" aria-hidden="true" />
         </div>
 
-        <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-          {label}
-        </p>
+        <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{label}</p>
 
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-          {sublabel ||
-            `Supports ${accept || "all standard formats"} up to ${maxSizeMB}MB`}
+        <p id={hintId} className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+          {sublabel ?? "Processed on your device — never uploaded."} {describeAccept(accept)} · up to {maxSizeMB}MB
+          {multiple ? " each" : ""}
         </p>
       </div>
 
       {errorMsg && (
-        <div className="mt-3 flex items-center gap-2 text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 p-3 rounded-xl border border-red-200 dark:border-red-900">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+        <div
+          id={errorId}
+          role="alert"
+          className="mt-3 flex items-center gap-2 text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 p-3 rounded-xl border border-red-200 dark:border-red-900"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}

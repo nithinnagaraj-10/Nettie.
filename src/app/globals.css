@@ -1,7 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette as Tailwind tokens: bg-ink, text-gold, border-line, etc. */
+@theme {
+  --color-ink: #141517;
+  --color-ivory: #F4F0E6;
+  --color-paper: #F9F6F0;
+  --color-sand: #EFEBE0;
+  --color-gold: #7A6642; /* darkened from #9E8A63 to meet WCAG AA contrast on ivory */
+  --color-gold-soft: #D4C39C;
+  --color-muted: #64676E;
+  --color-line: #E2DDD0;
+  --color-line-dark: #25272D;
+  --color-coal: #18191D;
+  --color-night: #111215;
+  --font-sans: var(--font-outfit), var(--font-space-grotesk), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 :root {
   /* Warm Parchment Luxury Ivory (Unique, non-generic shade) */
@@ -10,7 +26,7 @@
   --card-bg: #FFFFFF;
   --foreground: #141517;
   --muted: #64676E;
-  --accent: #9E8A63;
+  --accent: #7A6642;
   --accent-teal: #0A9690;
   --border: #E2DDD0;
 }
@@ -30,7 +46,7 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Outfit', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -105,18 +121,34 @@ body {
   --tw-ring-color: #F4F0E6;
 }
 
-/* Force native outline on inputs/textareas/selects/buttons to brand */
-input:focus,
-textarea:focus,
-select:focus,
-button:focus-visible {
-  outline-color: #141517;
+/* Visible keyboard focus on every interactive element (WCAG 2.4.7) */
+:where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #7A6642;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
 }
-.dark input:focus,
-.dark textarea:focus,
-.dark select:focus,
-.dark button:focus-visible {
-  outline-color: #F4F0E6;
+.dark :where(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline-color: #D4C39C;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Scrollbar accent (for browsers that support it) */
@@ -125,4 +157,44 @@ button:focus-visible {
 }
 .dark * {
   scrollbar-color: #F4F0E6 transparent;
+}
+/* ── Policy pages ── */
+.legal-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6rem;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose li + li {
+  margin-top: 0.375rem;
+}
+.legal-prose p + p,
+.legal-prose p + ul,
+.legal-prose ul + p,
+.legal-prose table + p {
+  margin-top: 0.75rem;
+}
+.legal-prose a {
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--accent);
+}
+.legal-prose table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.75rem;
+}
+.legal-prose th,
+.legal-prose td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.legal-prose th {
+  font-weight: 700;
 }

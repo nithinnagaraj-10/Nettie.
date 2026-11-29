@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check, Type, RotateCcw } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function TextFormatterTool() {
@@ -85,7 +85,7 @@ export function TextFormatterTool() {
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-4">
         {/* Action Controls */}
         <div>
-          <label className="block text-xs font-bold text-zinc-800 dark:text-zinc-200 mb-2">
+          <label htmlFor="textformatter-transformations-sanitizers-1" className="block text-xs font-bold text-zinc-800 dark:text-zinc-200 mb-2">
             Transformations & Sanitizers
           </label>
           <div className="flex flex-wrap gap-2">
@@ -106,7 +106,7 @@ export function TextFormatterTool() {
                 key={op.id}
                 type="button"
                 onClick={() => applyTransformation(op.id)}
-                className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/80 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#141517] dark:hover:border-[#F4F0E6] hover:text-[#141517] dark:hover:text-[#F4F0E6] transition-colors"
+                className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/80 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors"
               >
                 {op.label}
               </button>
@@ -125,18 +125,18 @@ export function TextFormatterTool() {
                 Clear
               </Button>
               <Button variant="primary" size="sm" onClick={handleCopy} disabled={!text}>
-                {copied ? <Check className="w-4 h-4 mr-1 text-[#9E8A63] dark:text-[#D4C39C]" /> : <Copy className="w-4 h-4 mr-1" />}
+                {copied ? <Check className="w-4 h-4 mr-1 text-gold dark:text-gold-soft" /> : <Copy className="w-4 h-4 mr-1" />}
                 {copied ? "Copied" : "Copy"}
               </Button>
             </div>
           </div>
 
-          <textarea
+          <textarea id="textformatter-transformations-sanitizers-1"
             rows={10}
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Paste or type text to format..."
-            className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6] leading-relaxed font-mono"
+            className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory leading-relaxed font-mono"
           />
         </div>
       </div>

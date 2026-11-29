@@ -21,7 +21,7 @@ export function NettieLogo({ className = "", size = "md" }: NettieLogoProps) {
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {/* Geogrotesque Stylized Double Arch Emblem matching user image */}
       <svg
-        className={`${iconSizes[size]} text-[#141517] dark:text-[#f4f0e6] shrink-0 transition-transform group-hover:scale-105`}
+        className={`${iconSizes[size]} text-ink dark:text-ivory shrink-0 transition-transform group-hover:scale-105`}
         viewBox="0 0 40 44"
         fill="none"
         stroke="currentColor"
@@ -34,8 +34,8 @@ export function NettieLogo({ className = "", size = "md" }: NettieLogoProps) {
       </svg>
 
       {/* Geogrotesque Lowercase nettie. */}
-      <span className={`font-semibold tracking-tight text-[#141517] dark:text-[#f4f0e6] font-['Outfit'] ${textSizes[size]}`}>
-        nettie<span className="text-[#a38f6b] dark:text-[#d4c39c]">.</span>
+      <span className={`font-semibold tracking-tight text-ink dark:text-ivory font-['Outfit'] ${textSizes[size]}`}>
+        nettie<span className="text-[#a38f6b] dark:text-gold-soft">.</span>
       </span>
     </div>
   );

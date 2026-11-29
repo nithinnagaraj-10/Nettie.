@@ -189,7 +189,7 @@ export function NettieToolmark({ slug, className = "", size = "md" }: NettieTool
 
   return (
     <svg
-      className={`${currentSize} text-[#9E8A63] dark:text-[#D4C39C] shrink-0 ${className}`}
+      className={`${currentSize} text-gold dark:text-gold-soft shrink-0 ${className}`}
       viewBox="0 0 32 32"
       fill="none"
       stroke="currentColor"

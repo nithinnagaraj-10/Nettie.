@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Receipt, Percent, Info } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Receipt, Info } from "lucide-react";
+
+import { calculateGst } from "@/lib/calculators";
 
 export function GstCalculatorTool() {
   const [amount, setAmount] = useState<number>(10000);
@@ -10,20 +11,7 @@ export function GstCalculatorTool() {
   const [mode, setMode] = useState<"exclusive" | "inclusive">("exclusive");
   const [currency, setCurrency] = useState<string>("INR (₹)");
 
-  // Calculations
-  let gstAmount = 0;
-  let netAmount = 0;
-  let totalAmount = 0;
-
-  if (mode === "exclusive") {
-    netAmount = amount;
-    gstAmount = (amount * taxRate) / 100;
-    totalAmount = amount + gstAmount;
-  } else {
-    totalAmount = amount;
-    gstAmount = amount - amount / (1 + taxRate / 100);
-    netAmount = amount - gstAmount;
-  }
+  const { net: netAmount, gst: gstAmount, total: totalAmount } = calculateGst(amount, taxRate, mode);
 
   const cgst = gstAmount / 2;
   const sgst = gstAmount / 2;
@@ -36,7 +24,7 @@ export function GstCalculatorTool() {
       <div className="lg:col-span-7 space-y-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C]" /> GST / VAT Parameters
+            <Receipt className="w-4 h-4 text-gold dark:text-gold-soft" /> GST / VAT Parameters
           </h3>
           <select
             value={currency}
@@ -50,14 +38,14 @@ export function GstCalculatorTool() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+          <label htmlFor="gstcalculator-amount-1" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
             Amount ({symbol})
           </label>
-          <input
+          <input id="gstcalculator-amount-1"
             type="number"
             value={amount || ""}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="w-full h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-base font-bold font-mono focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+            className="w-full h-11 px-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-base font-bold font-mono focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
           />
         </div>
 
@@ -71,7 +59,7 @@ export function GstCalculatorTool() {
               onClick={() => setMode("exclusive")}
               className={`p-3 rounded-xl border text-left transition-all ${
                 mode === "exclusive"
-                  ? "border-[#141517] dark:border-[#F4F0E6] bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] font-bold"
+                  ? "border-ink dark:border-ivory bg-ink dark:bg-ivory text-white dark:text-ink font-bold"
                   : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
               }`}
             >
@@ -83,7 +71,7 @@ export function GstCalculatorTool() {
               onClick={() => setMode("inclusive")}
               className={`p-3 rounded-xl border text-left transition-all ${
                 mode === "inclusive"
-                  ? "border-[#141517] dark:border-[#F4F0E6] bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] font-bold"
+                  ? "border-ink dark:border-ivory bg-ink dark:bg-ivory text-white dark:text-ink font-bold"
                   : "border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
               }`}
             >
@@ -94,7 +82,7 @@ export function GstCalculatorTool() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+          <label htmlFor="gstcalculator-tax-rate-2" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
             Tax Rate (%)
           </label>
           <div className="flex flex-wrap gap-2 mb-3">
@@ -105,7 +93,7 @@ export function GstCalculatorTool() {
                 onClick={() => setTaxRate(rate)}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
                   taxRate === rate
-                    ? "border-[#141517] dark:border-[#F4F0E6] bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517]"
+                    ? "border-ink dark:border-ivory bg-ink dark:bg-ivory text-white dark:text-ink"
                     : "border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
                 }`}
               >
@@ -115,7 +103,7 @@ export function GstCalculatorTool() {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs text-zinc-500">Custom Rate:</span>
-            <input
+            <input id="gstcalculator-tax-rate-2"
               type="number"
               value={taxRate}
               onChange={(e) => setTaxRate(Number(e.target.value))}
@@ -143,7 +131,7 @@ export function GstCalculatorTool() {
 
             <div className="flex justify-between items-center pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <span className="text-xs text-zinc-600 dark:text-zinc-400">Total GST ({taxRate}%)</span>
-              <span className="text-sm font-bold text-[#9E8A63] dark:text-[#D4C39C] font-mono">
+              <span className="text-sm font-bold text-gold dark:text-gold-soft font-mono">
                 +{symbol}{gstAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
               </span>
             </div>
@@ -174,7 +162,7 @@ export function GstCalculatorTool() {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-[11px] text-zinc-700 dark:text-zinc-400 flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-[11px] text-zinc-700 dark:text-zinc-400 flex items-center gap-2">
           <Info className="w-4 h-4 shrink-0" />
           <span>Configured for India CGST/SGST splitting or global VAT rules.</span>
         </div>

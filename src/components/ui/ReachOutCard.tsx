@@ -38,9 +38,9 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
 
   return (
     <>
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] shadow-2xs space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-coal border border-line dark:border-line-dark shadow-2xs space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#9E8A63] dark:text-[#D4C39C] uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
             <MessageSquare className="w-4 h-4" />
             <span>Direct Transparency Channel</span>
           </div>
@@ -66,7 +66,7 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 mr-1.5 text-[#9E8A63] dark:text-[#D4C39C]" /> Copied
+                <Check className="w-4 h-4 mr-1.5 text-gold dark:text-gold-soft" /> Copied
               </>
             ) : (
               <>
@@ -80,11 +80,11 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
       {/* Interactive Reach Out Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-lg bg-white dark:bg-[#18191D] rounded-3xl border border-[#E2DDD0] dark:border-[#25272D] shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="relative w-full max-w-lg bg-white dark:bg-coal rounded-3xl border border-line dark:border-line-dark shadow-2xl p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#F4F0E6] dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6]">
-                  <Mail className="w-5 h-5 text-[#9E8A63] dark:text-[#D4C39C]" />
+                <div className="p-2 rounded-xl bg-ivory dark:bg-zinc-800 text-ink dark:text-ivory">
+                  <Mail className="w-5 h-5 text-gold dark:text-gold-soft" />
                 </div>
                 <div>
                   <h4 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
@@ -103,8 +103,8 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
             </div>
 
             {sentSuccess ? (
-              <div className="p-8 text-center space-y-3 bg-[#F4F0E6]/60 dark:bg-zinc-800/60 rounded-2xl border border-[#E2DDD0] dark:border-zinc-700">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-2">
+              <div className="p-8 text-center space-y-3 bg-ivory/60 dark:bg-zinc-800/60 rounded-2xl border border-line dark:border-zinc-700">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-2">
                   <Check className="w-6 h-6" />
                 </div>
                 <h5 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">Opening Your Email Client...</h5>
@@ -125,7 +125,7 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="Jane Doe"
-                      className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+                      className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
                     />
                   </div>
 
@@ -139,7 +139,7 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
                       value={senderEmail}
                       onChange={(e) => setSenderEmail(e.target.value)}
                       placeholder="jane@example.com"
-                      className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+                      className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
                     />
                   </div>
                 </div>
@@ -153,7 +153,7 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+                    className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
                   />
                 </div>
 
@@ -167,13 +167,13 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe your question or feedback in plain terms..."
-                    className="w-full p-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6]"
+                    className="w-full p-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory"
                   />
                 </div>
 
                 <div className="pt-2 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
-                    <ShieldCheck className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C]" />
+                    <ShieldCheck className="w-4 h-4 text-gold dark:text-gold-soft" />
                     <span>Never shared or tracked</span>
                   </div>
 

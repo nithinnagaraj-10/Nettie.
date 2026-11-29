@@ -1,68 +1,113 @@
 import React from "react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Shield } from "lucide-react";
-import { PricingTiers } from "@/components/pricing/PricingTiers";
+import { CheckCircle2, Cpu, HeartHandshake, ServerOff, Shield } from "lucide-react";
+import { ReachOutCard } from "@/components/ui/ReachOutCard";
+import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
-  title: "Honest Business Model | NETTIE.",
+  title: "Free forever — how NETTIE. works without ads or accounts",
   description:
-    "How NETTIE. stays solvent without selling your data or displaying ad trackers. Transparent free-forever core tier & optional scale pricing.",
+    "Every NETTIE. tool is free, with no account, no ads and no tracking. Here's why that's sustainable: your device does the work, not our servers.",
+  alternates: { canonical: "/pricing" },
 };
+
+const INCLUDED = [
+  `All ${TOOLS_REGISTRY.length} tools, with no daily limits`,
+  "No account, email, or sign-up",
+  "No watermarks on your files",
+  "No ads and no tracking scripts",
+  "Files never leave your device",
+  "Works on desktop and mobile browsers",
+];
 
 export default function PricingPage() {
   return (
     <div className="space-y-12 max-w-4xl mx-auto pb-12">
-      {/* Header */}
-      <div className="space-y-4 text-center sm:text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F0E6] dark:bg-zinc-800 text-[#141517] dark:text-[#F4F0E6] border border-[#E2DDD0] dark:border-zinc-700">
-          <Shield className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C]" />
-          <span>Honest Business Model</span>
+      <header className="space-y-4 text-center sm:text-left">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory dark:bg-zinc-800 text-ink dark:text-ivory border border-line dark:border-zinc-700">
+          <Shield className="w-4 h-4 text-gold dark:text-gold-soft" aria-hidden="true" />
+          <span>Honest business model</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
-          How NETTIE. Stays Solvent Without Selling Your Data
+          Every tool is free. No catch.
         </h1>
         <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          &quot;No ads, no tracking, no accounts, ever&quot; isn&apos;t a complete business model on its own — it has to be paired with real numbers, or it eventually breaks under financial pressure. Here&apos;s exactly how we keep the promise alive.
+          NETTIE. runs entirely in your browser. Because your own device does the processing, we don&apos;t pay for
+          servers to handle your files — so we don&apos;t need to charge you, show you ads, or sell your data.
         </p>
-      </div>
+      </header>
 
-      {/* Dynamic Localized Pricing Tiers */}
-      <PricingTiers />
-
-      {/* Transparent Unit-Economics */}
-      <section className="bg-white dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xs">
-        <div>
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-            Transparent Unit-Economics
-          </h2>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
-            Roughly 95% of all processing runs on your own device via Web Workers and WASM, which is why our infrastructure cost stays low even at scale.
+      <section
+        aria-labelledby="included"
+        className="rounded-3xl border border-line dark:border-line-dark bg-white dark:bg-coal p-6 sm:p-8 space-y-6"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="included" className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              Free plan
+            </h2>
+            <p className="text-xs text-muted dark:text-zinc-400 mt-1">The only plan. Everything included.</p>
+          </div>
+          <p className="text-4xl font-black text-ink dark:text-ivory">
+            ₹0 <span className="text-sm font-semibold text-muted dark:text-zinc-400">/ forever</span>
           </p>
         </div>
+        <ul className="grid sm:grid-cols-2 gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+          {INCLUDED.map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 mt-0.5 text-gold dark:text-gold-soft shrink-0" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/tools"
+          className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-ink text-ivory dark:bg-ivory dark:text-ink text-sm font-bold"
+        >
+          Browse all tools
+        </Link>
+      </section>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 text-zinc-700 dark:text-zinc-300">
-              <tr>
-                <td className="py-3.5 px-4 font-bold">Client-side WASM tool cost</td>
-                <td className="py-3.5 px-4 font-mono font-bold text-[#9E8A63] dark:text-[#D4C39C] text-right">$0.00 / job</td>
-              </tr>
-              <tr>
-                <td className="py-3.5 px-4 font-bold">Server fallback container cost (Class B)</td>
-                <td className="py-3.5 px-4 font-mono font-bold text-zinc-900 dark:text-zinc-100 text-right">$0.0008 / job</td>
-              </tr>
-              <tr>
-                <td className="py-3.5 px-4 font-bold">Third-party tracking or ad revenue</td>
-                <td className="py-3.5 px-4 font-mono font-bold text-zinc-900 dark:text-zinc-100 text-right">Never — $0, by design</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section aria-labelledby="why" className="grid sm:grid-cols-3 gap-4">
+        <h2 id="why" className="sr-only">
+          Why it can stay free
+        </h2>
+        {[
+          {
+            icon: Cpu,
+            title: "Your device does the work",
+            body: "PDF, image, and text processing runs in your browser using JavaScript and the Canvas API.",
+          },
+          {
+            icon: ServerOff,
+            title: "No processing servers",
+            body: "We only serve the website itself as static files, which costs very little to host.",
+          },
+          {
+            icon: HeartHandshake,
+            title: "No hidden trade-off",
+            body: "There are no ad networks, data brokers, or analytics vendors to pay for the free tier.",
+          },
+        ].map(({ icon: Icon, title, body }) => (
+          <div key={title} className="rounded-2xl border border-line dark:border-line-dark bg-white dark:bg-coal p-5 space-y-2">
+            <Icon className="w-5 h-5 text-gold dark:text-gold-soft" aria-hidden="true" />
+            <h3 className="font-bold text-sm text-ink dark:text-ivory">{title}</h3>
+            <p className="text-xs leading-relaxed text-muted dark:text-zinc-400">{body}</p>
+          </div>
+        ))}
+      </section>
 
-        <div className="p-4 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-          If server costs ever outgrow what the Scale tier covers, our answer is fair-use rate limits on heavy anonymous usage — not ads, not selling data, and not quietly changing this page.
-        </div>
+      <section aria-labelledby="pro" className="space-y-3">
+        <h2 id="pro" className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          Will there ever be a paid plan?
+        </h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+          Maybe, for genuinely extra features such as batch automation. If that happens, every tool that is free today
+          stays free, and we&apos;ll never take payment through anything other than a licensed payment provider. Tell us
+          what you&apos;d find worth paying for:
+        </p>
+        <ReachOutCard />
       </section>
     </div>
   );

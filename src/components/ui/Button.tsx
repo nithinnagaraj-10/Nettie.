@@ -8,20 +8,20 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", isLoading, children, disabled, ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", isLoading, children, disabled, type = "button", ...props }, ref) => {
     const baseStyles =
       "inline-flex items-center justify-center font-medium rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-800 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
 
     const variants = {
       primary:
-        "bg-[#141517] text-white hover:bg-black dark:bg-[#f4f0e6] dark:hover:bg-white dark:text-[#141517] shadow-sm font-semibold",
+        "bg-ink text-white hover:bg-black dark:bg-ivory dark:hover:bg-white dark:text-ink shadow-sm font-semibold",
       secondary:
-        "bg-[#eee7db] text-[#141517] hover:bg-[#e4dccb] dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700",
+        "bg-[#eee7db] text-ink hover:bg-[#e4dccb] dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700",
       outline:
         "border border-[#dfd6c6] text-zinc-800 hover:bg-[#eee7db]/50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800/80",
       ghost: "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/50",
       danger: "bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500",
-      emerald: "bg-[#141517] text-white hover:bg-black dark:bg-[#f4f0e6] dark:hover:bg-white dark:text-[#141517] font-semibold shadow-sm",
+      emerald: "bg-ink text-white hover:bg-black dark:bg-ivory dark:hover:bg-white dark:text-ink font-semibold shadow-sm",
     };
 
     const sizes = {
@@ -33,7 +33,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        type={type}
         disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         className={cn(baseStyles, variants[variant], sizes[size], className)}
         {...props}
       >

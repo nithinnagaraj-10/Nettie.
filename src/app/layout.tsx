@@ -1,57 +1,76 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { themeInitScript } from "@/components/layout/ThemeToggle";
+import { SITE } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Self-hosted at build time by next/font: no request to Google from the visitor's browser.
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], display: "swap" });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "NETTIE. — Premium Privacy-First Online Utility Platform",
-  description:
-    "Useful digital tools without unnecessary friction. Process PDF files, images, QR codes, finance calculators, and code 100% locally in your browser with complete privacy.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} — Free, private online tools for PDFs, images & more`,
+    template: `%s | ${SITE.name}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
   keywords: [
-    "privacy utility",
-    "merge pdf online",
-    "compress image private",
-    "background remover WASM",
+    "merge pdf",
+    "compress pdf",
+    "pdf to word",
+    "image compressor",
+    "qr code generator",
     "gst calculator",
     "emi calculator",
-    "json formatter online",
-    "qr code generator free",
+    "json formatter",
+    "private online tools",
   ],
-  authors: [{ name: "NETTIE. Team" }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "NETTIE. — Useful tools. Nothing unnecessary. Private by design.",
-    description:
-      "Everyday digital tools for PDFs, images, text, and code. Zero tracking, no accounts required, 100% browser processing.",
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: SITE.description,
     type: "website",
     locale: "en_US",
-    siteName: "NETTIE.",
+    siteName: SITE.name,
+    url: "/",
   },
-  robots: "index, follow",
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: SITE.description,
+  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F0E6" },
+    { media: "(prefers-color-scheme: dark)", color: "#111215" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-nettie-bg text-zinc-900 dark:text-zinc-100 flex flex-col min-h-screen selection:bg-[#9E8A63] selection:text-white`}
-      >
+    <html lang="en" suppressHydrationWarning className={`${outfit.variable} ${spaceGrotesk.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased bg-nettie-bg text-zinc-900 dark:text-zinc-100 flex flex-col min-h-screen selection:bg-gold selection:text-white">
+        <a
+          href="#main"
+          className="sr-only-focusable fixed top-2 left-2 z-[100] px-4 py-2 rounded-xl bg-ink text-ivory text-xs font-bold"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1 max-w-[1920px] 2xl:max-w-[2400px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-3 sm:pt-6 pb-8 sm:pb-12">
+        <main
+          id="main"
+          className="flex-1 max-w-[1920px] 2xl:max-w-[2400px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-3 sm:pt-6 pb-8 sm:pb-12"
+        >
           {children}
         </main>
         <Footer />

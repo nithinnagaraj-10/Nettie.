@@ -2,69 +2,28 @@
 
 import React, { useState } from "react";
 import { Calendar, Cake, Clock } from "lucide-react";
+import { calculateAge, parseLocalDate, todayLocalISO } from "@/lib/calculators";
 
 export function AgeCalculatorTool() {
   const [dob, setDob] = useState<string>("1998-05-15");
-  const [targetDate, setTargetDate] = useState<string>(
-    new Date().toISOString().split("T")[0]
-  );
+  const [targetDate, setTargetDate] = useState<string>(() => todayLocalISO());
 
-  const calculateAge = () => {
-    if (!dob) return null;
-    const birth = new Date(dob);
-    const target = new Date(targetDate);
+  const birth = parseLocalDate(dob);
+  const target = parseLocalDate(targetDate);
+  const raw = birth && target ? calculateAge(birth, target) : null;
+  const stats = raw && { ...raw, daysToNextBday: raw.daysToNextBirthday, totalHours: raw.totalDays * 24 };
+  const invalidOrder = !!birth && !!target && !raw;
 
-    if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
-
-    let years = target.getFullYear() - birth.getFullYear();
-    let months = target.getMonth() - birth.getMonth();
-    let days = target.getDate() - birth.getDate();
-
-    if (days < 0) {
-      months -= 1;
-      const prevMonthLastDay = new Date(
-        target.getFullYear(),
-        target.getMonth(),
-        0
-      ).getDate();
-      days += prevMonthLastDay;
-    }
-
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-
-    const diffTime = Math.abs(target.getTime() - birth.getTime());
-    const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    const totalHours = totalDays * 24;
-
-    // Next Birthday Calculation
-    const nextBdayYear =
-      target.getMonth() > birth.getMonth() ||
-      (target.getMonth() === birth.getMonth() && target.getDate() > birth.getDate())
-        ? target.getFullYear() + 1
-        : target.getFullYear();
-
-    const nextBday = new Date(nextBdayYear, birth.getMonth(), birth.getDate());
-    const daysToNextBday = Math.ceil(
-      (nextBday.getTime() - target.getTime()) / (1000 * 60 * 60 * 24)
-    );
-
-    return { years, months, days, totalDays, totalHours, daysToNextBday };
-  };
-
-  const stats = calculateAge();
 
   return (
     <div className="space-y-6">
       {/* Pickers */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+          <label htmlFor="agecalculator-date-of-birth-1" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
             Date of Birth
           </label>
-          <input
+          <input id="agecalculator-date-of-birth-1"
             type="date"
             value={dob}
             onChange={(e) => setDob(e.target.value)}
@@ -73,10 +32,10 @@ export function AgeCalculatorTool() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+          <label htmlFor="agecalculator-calculate-age-on-date-2" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
             Calculate Age On Date
           </label>
-          <input
+          <input id="agecalculator-calculate-age-on-date-2"
             type="date"
             value={targetDate}
             onChange={(e) => setTargetDate(e.target.value)}
@@ -86,16 +45,22 @@ export function AgeCalculatorTool() {
       </div>
 
       {/* Results */}
+      {invalidOrder && (
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+          The date of birth must be on or before the &quot;age at&quot; date.
+        </p>
+      )}
+
       {stats && (
         <div className="space-y-6">
-          <div className="p-8 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center">
-            <p className="text-xs font-semibold text-[#141517] dark:text-[#F4F0E6] uppercase tracking-wider">
+          <div className="p-8 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center">
+            <p className="text-xs font-semibold text-ink dark:text-ivory uppercase tracking-wider">
               Exact Age
             </p>
-            <p className="text-3xl sm:text-5xl font-black text-[#141517] dark:text-[#F4F0E6] font-mono mt-2">
-              {stats.years} <span className="text-lg text-[#9E8A63] dark:text-[#D4C39C]">Years</span> {stats.months}{" "}
-              <span className="text-lg text-[#9E8A63] dark:text-[#D4C39C]">Months</span> {stats.days}{" "}
-              <span className="text-lg text-[#9E8A63] dark:text-[#D4C39C]">Days</span>
+            <p className="text-3xl sm:text-5xl font-black text-ink dark:text-ivory font-mono mt-2">
+              {stats.years} <span className="text-lg text-gold dark:text-gold-soft">Years</span> {stats.months}{" "}
+              <span className="text-lg text-gold dark:text-gold-soft">Months</span> {stats.days}{" "}
+              <span className="text-lg text-gold dark:text-gold-soft">Days</span>
             </p>
           </div>
 

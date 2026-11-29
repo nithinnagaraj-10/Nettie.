@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Download, Maximize, Lock, Unlock, CheckCircle2, Image as ImageIcon } from "lucide-react";
 import { UploadZone } from "@/components/ui/UploadZone";
 import { Button } from "@/components/ui/Button";
-import { formatBytes, readFileAsDataURL } from "@/lib/utils";
+import { downloadFile, loadImage, readFileAsDataURL } from "@/lib/utils";
 
 export function ImageResizerTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -24,13 +24,14 @@ export function ImageResizerTool() {
     setResizedDataUrl(null);
     setError(null);
 
-    const dataUrl = await readFileAsDataURL(selected);
-    const img = new Image();
-    img.src = dataUrl;
-    await new Promise((resolve) => (img.onload = resolve));
-    setOrigDimensions({ width: img.width, height: img.height });
-    setTargetWidth(img.width);
-    setTargetHeight(img.height);
+    try {
+      const img = await loadImage(await readFileAsDataURL(selected));
+      setOrigDimensions({ width: img.naturalWidth, height: img.naturalHeight });
+      setTargetWidth(img.naturalWidth);
+      setTargetHeight(img.naturalHeight);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "This image couldn't be read.");
+    }
   };
 
   const handleWidthChange = (val: number) => {
@@ -56,20 +57,23 @@ export function ImageResizerTool() {
 
   const handleResize = async () => {
     if (!file || targetWidth <= 0 || targetHeight <= 0) return;
+    if (targetWidth > 16384 || targetHeight > 16384 || targetWidth * targetHeight > 268_000_000) {
+      setError("That size is larger than browsers can create. Keep each side under 16,384 px.");
+      return;
+    }
     setIsProcessing(true);
     setError(null);
 
     try {
-      const dataUrl = await readFileAsDataURL(file);
-      const img = new Image();
-      img.src = dataUrl;
-      await new Promise((resolve) => (img.onload = resolve));
+      const img = await loadImage(await readFileAsDataURL(file));
 
       const canvas = document.createElement("canvas");
       canvas.width = targetWidth;
       canvas.height = targetHeight;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas context failed");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       if (format === "image/jpeg") {
         ctx.fillStyle = "#ffffff";
@@ -79,7 +83,7 @@ export function ImageResizerTool() {
 
       const result = canvas.toDataURL(format, 0.95);
       setResizedDataUrl(result);
-    } catch (err) {
+    } catch {
       setError("Failed to resize image.");
     } finally {
       setIsProcessing(false);
@@ -141,7 +145,7 @@ export function ImageResizerTool() {
                   key={preset.label}
                   type="button"
                   onClick={() => applyPreset(preset.w, preset.h)}
-                  className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 hover:border-[#141517] hover:bg-[#F4F0E6]/40 dark:hover:bg-zinc-800/60 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 hover:border-ink hover:bg-ivory/40 dark:hover:bg-zinc-800/60 transition-colors"
                 >
                   {preset.label}
                 </button>
@@ -151,10 +155,10 @@ export function ImageResizerTool() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+              <label htmlFor="imageresizer-width-px-1" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                 Width (px)
               </label>
-              <input
+              <input id="imageresizer-width-px-1"
                 type="number"
                 value={targetWidth}
                 onChange={(e) => handleWidthChange(Number(e.target.value))}
@@ -168,7 +172,7 @@ export function ImageResizerTool() {
                 onClick={() => setLockAspect(!lockAspect)}
                 className={`p-2 rounded-xl border transition-colors ${
                   lockAspect
-                    ? "bg-[#F4F0E6] text-[#141517] dark:bg-zinc-800 dark:text-[#F4F0E6] border-[#141517] dark:border-zinc-600"
+                    ? "bg-ivory text-ink dark:bg-zinc-800 dark:text-ivory border-ink dark:border-zinc-600"
                     : "bg-zinc-100 text-zinc-400 border-zinc-200 dark:bg-zinc-800"
                 }`}
                 title="Toggle Aspect Ratio Lock"
@@ -178,10 +182,10 @@ export function ImageResizerTool() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+              <label htmlFor="imageresizer-height-px-2" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                 Height (px)
               </label>
-              <input
+              <input id="imageresizer-height-px-2"
                 type="number"
                 value={targetHeight}
                 onChange={(e) => handleHeightChange(Number(e.target.value))}
@@ -191,12 +195,12 @@ export function ImageResizerTool() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+            <label htmlFor="imageresizer-export-format-3" className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
               Export Format
             </label>
-            <select
+            <select id="imageresizer-export-format-3"
               value={format}
-              onChange={(e) => setFormat(e.target.value as any)}
+              onChange={(e) => setFormat(e.target.value as typeof format)}
               className="w-full h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs"
             >
               <option value="image/png">PNG (.png)</option>
@@ -218,8 +222,8 @@ export function ImageResizerTool() {
       )}
 
       {resizedDataUrl && (
-        <div className="p-6 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#141517] dark:bg-[#F4F0E6] text-white dark:text-[#141517] mb-1">
+        <div className="p-6 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center space-y-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink dark:bg-ivory text-white dark:text-ink mb-1">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
@@ -229,6 +233,7 @@ export function ImageResizerTool() {
           </div>
 
           <div className="flex justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local data:/blob: preview, nothing to optimise */}
             <img
               src={resizedDataUrl}
               alt="Resized preview"
@@ -241,10 +246,7 @@ export function ImageResizerTool() {
             size="lg"
             onClick={() => {
               const ext = format.split("/")[1];
-              const a = document.createElement("a");
-              a.href = resizedDataUrl;
-              a.download = `resized_${targetWidth}x${targetHeight}.${ext}`;
-              a.click();
+              downloadFile(resizedDataUrl, `resized_${targetWidth}x${targetHeight}.${ext}`);
             }}
           >
             <Download className="w-4 h-4 mr-2" /> Download Resized Image
@@ -253,7 +255,7 @@ export function ImageResizerTool() {
       )}
 
       {error && (
-        <p className="text-xs text-red-500 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
+        <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium text-center bg-red-50 dark:bg-red-950/50 p-3 rounded-xl">
           {error}
         </p>
       )}

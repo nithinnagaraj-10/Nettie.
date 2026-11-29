@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Braces, Copy, Check, Download, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { downloadFile } from "@/lib/utils";
 
 export function JsonFormatterTool() {
   const [jsonInput, setJsonInput] = useState<string>(
@@ -28,8 +29,8 @@ export function JsonFormatterTool() {
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed, null, indentSize));
-    } catch (err: any) {
-      setErrorDetails(err.message || "Invalid JSON format syntax.");
+    } catch (err) {
+      setErrorDetails(err instanceof Error ? err.message : "Invalid JSON.");
     }
   };
 
@@ -38,8 +39,8 @@ export function JsonFormatterTool() {
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed));
-    } catch (err: any) {
-      setErrorDetails(err.message || "Invalid JSON format syntax.");
+    } catch (err) {
+      setErrorDetails(err instanceof Error ? err.message : "Invalid JSON.");
     }
   };
 
@@ -51,12 +52,7 @@ export function JsonFormatterTool() {
 
   const handleDownload = () => {
     const blob = new Blob([jsonInput], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "data.json";
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadFile(blob, "data.json");
   };
 
   return (
@@ -83,7 +79,7 @@ export function JsonFormatterTool() {
 
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={handleCopy}>
-              {copied ? <Check className="w-4 h-4 mr-1 text-[#9E8A63] dark:text-[#D4C39C]" /> : <Copy className="w-4 h-4 mr-1" />}
+              {copied ? <Check className="w-4 h-4 mr-1 text-gold dark:text-gold-soft" /> : <Copy className="w-4 h-4 mr-1" />}
               {copied ? "Copied" : "Copy"}
             </Button>
             <Button variant="outline" size="sm" onClick={handleDownload}>
@@ -97,7 +93,7 @@ export function JsonFormatterTool() {
           rows={14}
           value={jsonInput}
           onChange={(e) => setJsonInput(e.target.value)}
-          className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#141517] dark:focus:ring-[#F4F0E6] leading-relaxed"
+          className="w-full p-4 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ink dark:focus:ring-ivory leading-relaxed"
           placeholder="Paste JSON string here..."
         />
 
@@ -108,7 +104,7 @@ export function JsonFormatterTool() {
             <span>JSON Syntax Error: {errorDetails}</span>
           </div>
         ) : (
-          <div className="flex items-center gap-1.5 text-xs text-[#9E8A63] dark:text-[#D4C39C]">
+          <div className="flex items-center gap-1.5 text-xs text-gold dark:text-gold-soft">
             <CheckCircle2 className="w-4 h-4" />
             <span>Valid JSON payload structure</span>
           </div>

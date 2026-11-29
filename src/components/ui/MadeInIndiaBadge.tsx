@@ -30,15 +30,15 @@ export function SpinningAshokChakra({ className = "w-4 h-4" }: { className?: str
 
 export function MadeInIndiaBadge() {
   return (
-    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/80 dark:bg-[#18191D] border border-[#E2DDD0] dark:border-[#25272D] shadow-2xs backdrop-blur-xs select-none">
+    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/80 dark:bg-coal border border-line dark:border-line-dark shadow-2xs backdrop-blur-xs select-none">
       {/* Spinning 24-spoke Ashok Chakra emblem on the LEFT */}
-      <div className="p-1 rounded-xl bg-[#F4F0E6] dark:bg-zinc-800/80 flex items-center justify-center border border-[#E2DDD0] dark:border-zinc-700/60">
+      <div className="p-1 rounded-xl bg-ivory dark:bg-zinc-800/80 flex items-center justify-center border border-line dark:border-zinc-700/60">
         <SpinningAshokChakra className="w-3.5 h-3.5 text-[#0038A8] dark:text-[#60A5FA]" />
       </div>
 
       <div className="inline-flex items-center gap-1.5 font-extrabold tracking-[0.18em] text-xs uppercase">
         {/* Normal website text color for "CRAFTED WITH PRIDE IN" */}
-        <span className="text-[#141517] dark:text-[#F4F0E6]">
+        <span className="text-ink dark:text-ivory">
           Crafted with pride in
         </span>
 

@@ -81,12 +81,12 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".pdf"],
     maxFileSizeMB: 100,
-    seoTitle: "Merge PDF Files Online — Free & 100% Private | NETTIE.",
+    seoTitle: "Merge PDF Files Online — Free & 100% Private",
     seoDescription: "Combine multiple PDF documents into a single file directly inside your browser. No files are uploaded to any server.",
     faqs: [
       {
         question: "Is my PDF uploaded to a server?",
-        answer: "No. Merge PDF runs 100% locally in your web browser using Web Workers and pdf-lib. Your files never leave your device."
+        answer: "No. Merge PDF runs 100% locally in your web browser using pdf-lib. Your files never leave your device."
       },
       {
         question: "Can I reorder PDF pages before merging?",
@@ -107,7 +107,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".pdf"],
     maxFileSizeMB: 100,
-    seoTitle: "Split PDF Pages Online — Private & Fast | NETTIE.",
+    seoTitle: "Split PDF Pages Online — Private & Fast",
     seoDescription: "Separate pages from your PDF file or extract specific ranges directly on your device with complete privacy.",
     faqs: [
       {
@@ -129,12 +129,12 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".pdf"],
     maxFileSizeMB: 50,
-    seoTitle: "Compress PDF Online — Reduce File Size Privately | NETTIE.",
+    seoTitle: "Compress PDF Online — Reduce File Size Privately",
     seoDescription: "Shrink large PDF documents directly inside your browser. Fast, free, and completely local.",
     faqs: [
       {
         question: "Does compressing a PDF reduce text clarity?",
-        answer: "Our intelligent compression resamples high-DPI images while retaining clear, crisp text vectors."
+        answer: "Not with the default \"Lossless\" mode: it optimises the file's internal structure and keeps text selectable and searchable. The \"Strong\" and \"Maximum\" modes turn each page into an image to save more space, which makes text non-selectable — the tool tells you which mode you used and never gives you a file larger than your original."
       }
     ],
     relatedSlugs: ["merge-pdf", "image-compressor"]
@@ -147,16 +147,16 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     description: "Convert PDF documents into editable Word (.docx) files.",
     popular: true,
     iconName: "FileOutput",
-    processingMode: "local-first",
-    privacyModeLabel: "Local-First Browser Engine",
+    processingMode: "local",
+    privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".pdf"],
     maxFileSizeMB: 30,
-    seoTitle: "Convert PDF to Word (.docx) Online | NETTIE.",
+    seoTitle: "Convert PDF to Word (.docx) Online",
     seoDescription: "Transform PDF text and formatting into editable Microsoft Word documents locally in your browser.",
     faqs: [
       {
         question: "Will my document layout be preserved?",
-        answer: "Yes, our client-side parser extracts headings, paragraphs, and structure directly into .docx files."
+        answer: "Text, line breaks, page breaks, and larger headings are carried over into an editable .docx. Complex layouts, columns, tables, and images are not reproduced, and scanned (image-only) PDFs have no text to extract."
       }
     ],
     relatedSlugs: ["word-to-pdf", "pdf-to-jpg"]
@@ -169,16 +169,16 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     description: "Convert DOCX Word documents into standard PDF files.",
     popular: false,
     iconName: "FileCheck",
-    processingMode: "local-first",
-    privacyModeLabel: "Local-First Browser Engine",
+    processingMode: "local",
+    privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".docx"],
     maxFileSizeMB: 30,
-    seoTitle: "Convert Word (.docx) to PDF Online | NETTIE.",
+    seoTitle: "Convert Word (.docx) to PDF Online",
     seoDescription: "Turn Microsoft Word documents into clean, professional PDF files directly in your web browser.",
     faqs: [
       {
         question: "Do I need Microsoft Word installed?",
-        answer: "No. The document is parsed and rendered right inside your web browser."
+        answer: "No. The document is parsed and rendered right inside your web browser. Headings, paragraphs, bold/italic text, lists, images and table text are kept, and text in any language (including Hindi and other Indian scripts) is supported. Exact page layout, columns, and fonts may differ from Word."
       }
     ],
     relatedSlugs: ["pdf-to-word", "image-to-pdf"]
@@ -195,7 +195,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".jpg", ".jpeg", ".png", ".webp"],
     maxFileSizeMB: 50,
-    seoTitle: "Convert Images (JPG, PNG) to PDF Online | NETTIE.",
+    seoTitle: "Convert Images (JPG, PNG) to PDF Online",
     seoDescription: "Turn images into clean PDF documents with custom margins, orientations, and page sizes.",
     faqs: [
       {
@@ -217,7 +217,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".pdf"],
     maxFileSizeMB: 50,
-    seoTitle: "Convert PDF Pages to JPG Images Online | NETTIE.",
+    seoTitle: "Convert PDF Pages to JPG Images Online",
     seoDescription: "Render and download PDF pages as high-quality JPEG images locally in your browser.",
     faqs: [
       {
@@ -239,12 +239,12 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Browser Processing",
     supportedFormats: [".jpg", ".jpeg"],
     maxFileSizeMB: 50,
-    seoTitle: "JPG to PDF Converter — Free & Private | NETTIE.",
+    seoTitle: "JPG to PDF Converter — Free & Private",
     seoDescription: "Convert JPG pictures into a PDF document instantly without uploading files.",
     faqs: [
       {
         question: "Is there any file limit?",
-        answer: "You can convert up to 50MB of images per batch 100% locally."
+        answer: "Each image can be up to 50MB. Everything is processed on your device, so very large batches depend on your device's memory."
       }
     ],
     relatedSlugs: ["image-to-pdf", "image-resizer"]
@@ -263,12 +263,12 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Canvas Processing",
     supportedFormats: [".jpg", ".jpeg", ".png", ".webp"],
     maxFileSizeMB: 25,
-    seoTitle: "Compress JPG, PNG & WebP Images Online | NETTIE.",
+    seoTitle: "Compress JPG, PNG & WebP Images Online",
     seoDescription: "Reduce image file sizes up to 90% without losing visual clarity. Real-time preview and quality sliders.",
     faqs: [
       {
         question: "How does local image compression work?",
-        answer: "The browser renders your image using HTML Canvas APIs and Web Workers, encoding compressed images entirely on your device."
+        answer: "Your browser decodes the image and re-encodes it with the HTML Canvas API at the quality you choose — entirely on your device."
       }
     ],
     relatedSlugs: ["image-resizer", "background-remover"]
@@ -285,7 +285,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     privacyModeLabel: "100% Local Canvas Processing",
     supportedFormats: [".jpg", ".jpeg", ".png", ".webp"],
     maxFileSizeMB: 25,
-    seoTitle: "Resize Images Online — Custom Dimensions & Presets | NETTIE.",
+    seoTitle: "Resize Images Online — Custom Dimensions & Presets",
     seoDescription: "Resize image width and height in pixels or percent with instant aspect ratio control and social media presets.",
     faqs: [
       {
@@ -300,19 +300,19 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     slug: "background-remover",
     name: "Background Remover",
     category: "images",
-    description: "Remove background from photos and subject images to create transparent PNGs.",
+    description: "Remove plain or solid-colour backgrounds (product shots, logos, signatures) to create transparent PNGs.",
     popular: true,
     iconName: "Sparkles",
-    processingMode: "local-first",
-    privacyModeLabel: "Local WASM Segmentation Model",
+    processingMode: "local",
+    privacyModeLabel: "100% Local Canvas Processing",
     supportedFormats: [".jpg", ".jpeg", ".png", ".webp"],
     maxFileSizeMB: 15,
-    seoTitle: "Remove Image Background Online — Transparent PNG | NETTIE.",
-    seoDescription: "Remove photo backgrounds automatically using local machine learning thresholding and canvas edge detection.",
+    seoTitle: "Remove Image Background Online — Transparent PNG",
+    seoDescription: "Remove solid and studio backgrounds from product photos, logos and signatures in your browser. Free, private, no upload.",
     faqs: [
       {
         question: "Is my photo sent to third-party AI APIs?",
-        answer: "No! Unlike competitor sites that send photos to external cloud APIs, NETTIE. executes segmentation model in browser memory."
+        answer: "No. The background is detected by colour from the image edges and removed right in your browser. It works best on plain or evenly lit backgrounds; busy scenes may need a dedicated AI tool."
       }
     ],
     relatedSlugs: ["image-compressor", "image-resizer"]
@@ -329,7 +329,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "QrCode",
     processingMode: "local",
     privacyModeLabel: "100% Local Generation",
-    seoTitle: "Free Custom QR Code Generator | NETTIE.",
+    seoTitle: "Free Custom QR Code Generator",
     seoDescription: "Generate vector SVG and PNG QR codes for websites, Wi-Fi networks, and contact cards. 100% private.",
     faqs: [
       {
@@ -350,7 +350,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     processingMode: "local",
     privacyModeLabel: "100% Local Camera Parsing",
     supportedFormats: [".jpg", ".jpeg", ".png", ".webp"],
-    seoTitle: "Online QR Code Scanner — WebCam & Image Upload | NETTIE.",
+    seoTitle: "Online QR Code Scanner — WebCam & Image Upload",
     seoDescription: "Scan QR codes instantly using your device camera or by dropping an image file. Camera access is strictly requested on demand.",
     faqs: [
       {
@@ -372,7 +372,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "FileText",
     processingMode: "local",
     privacyModeLabel: "100% Local Text Analytics",
-    seoTitle: "Word Counter & Text Statistics Online | NETTIE.",
+    seoTitle: "Word Counter & Text Statistics Online",
     seoDescription: "Instant word count, character count, sentence length, reading time estimate, and top keyword density table.",
     faqs: [
       {
@@ -392,7 +392,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Type",
     processingMode: "local",
     privacyModeLabel: "100% Local Processing",
-    seoTitle: "Online Text Case Converter & Sanitizer | NETTIE.",
+    seoTitle: "Online Text Case Converter & Sanitizer",
     seoDescription: "Convert uppercase, lowercase, Title Case, camelCase, remove duplicate lines, trim whitespace, and sort text.",
     faqs: [
       {
@@ -414,7 +414,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Receipt",
     processingMode: "local",
     privacyModeLabel: "100% Local Calculation",
-    seoTitle: "GST & VAT Calculator Online — Inclusive & Exclusive | NETTIE.",
+    seoTitle: "GST & VAT Calculator Online — Inclusive & Exclusive",
     seoDescription: "Calculate Goods and Services Tax (GST) or Value Added Tax (VAT) with customizable rates (5%, 12%, 18%, 28%) and CGST/SGST breakdowns.",
     faqs: [
       {
@@ -434,7 +434,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Landmark",
     processingMode: "local",
     privacyModeLabel: "100% Local Calculation",
-    seoTitle: "EMI Loan Calculator — Home, Car & Personal Loans | NETTIE.",
+    seoTitle: "EMI Loan Calculator — Home, Car & Personal Loans",
     seoDescription: "Calculate loan EMI payments, total interest cost, and visual payment breakdown schedule for home loans, car loans, and personal financing.",
     faqs: [
       {
@@ -454,7 +454,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Percent",
     processingMode: "local",
     privacyModeLabel: "100% Local Calculation",
-    seoTitle: "Percentage Calculator — Instant % Increase & Proportion | NETTIE.",
+    seoTitle: "Percentage Calculator — Instant % Increase & Proportion",
     seoDescription: "Solve percentage problems: What is X% of Y, X is what percent of Y, and percentage increase/decrease calculations.",
     faqs: [
       {
@@ -474,7 +474,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Calendar",
     processingMode: "local",
     privacyModeLabel: "100% Local Calculation",
-    seoTitle: "Exact Age Calculator — Years, Months, Days & Birthday | NETTIE.",
+    seoTitle: "Exact Age Calculator — Years, Months, Days & Birthday",
     seoDescription: "Determine exact age from date of birth down to seconds, total days lived, and countdown to your next birthday.",
     faqs: [
       {
@@ -494,7 +494,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "ArrowLeftRight",
     processingMode: "local",
     privacyModeLabel: "100% Local Calculation",
-    seoTitle: "Universal Unit Converter — Length, Weight, Temp, Data | NETTIE.",
+    seoTitle: "Universal Unit Converter — Length, Weight, Temp, Data",
     seoDescription: "Convert measurement units across 8 core categories with instant bi-directional updating.",
     faqs: [
       {
@@ -516,7 +516,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Braces",
     processingMode: "local",
     privacyModeLabel: "100% Local Client Validation",
-    seoTitle: "Online JSON Formatter, Beautifier & Validator | NETTIE.",
+    seoTitle: "Online JSON Formatter, Beautifier & Validator",
     seoDescription: "Format, indent, minify, and debug JSON payloads with line-and-column error highlighting. 100% private.",
     faqs: [
       {
@@ -536,7 +536,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "FileSpreadsheet",
     processingMode: "local",
     privacyModeLabel: "100% Local Parsing",
-    seoTitle: "Convert JSON to CSV Online — Download Spreadsheet | NETTIE.",
+    seoTitle: "Convert JSON to CSV Online — Download Spreadsheet",
     seoDescription: "Transform JSON arrays and objects into clean CSV spreadsheets with automatic key extraction and nested object flattening.",
     faqs: [
       {
@@ -556,7 +556,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     iconName: "Database",
     processingMode: "local",
     privacyModeLabel: "100% Local Query Formatting",
-    seoTitle: "SQL Formatter & Query Beautifier Online | NETTIE.",
+    seoTitle: "SQL Formatter & Query Beautifier Online",
     seoDescription: "Beautify and format complex SQL statements with keyword capitalization and custom indentation.",
     faqs: [
       {
@@ -580,14 +580,41 @@ export function getToolsByCategory(category: ToolCategory): ToolMetadata[] {
   return TOOLS_REGISTRY.filter((t) => t.category === category);
 }
 
+/** Extra words people type that don't appear in a tool's name or description. */
+const SEARCH_ALIASES: Record<string, string> = {
+  "merge-pdf": "combine join append",
+  "split-pdf": "extract pages separate cut",
+  "compress-pdf": "shrink reduce smaller size optimize",
+  "pdf-to-word": "docx doc convert editable",
+  "word-to-pdf": "docx doc convert",
+  "image-to-pdf": "photo picture png webp convert",
+  "pdf-to-jpg": "image png picture convert export",
+  "jpg-to-pdf": "jpeg photo convert",
+  "image-compressor": "shrink reduce photo jpg png webp optimize",
+  "image-resizer": "scale dimensions crop photo pixels",
+  "background-remover": "transparent cutout erase remove bg",
+  "qr-generator": "qrcode create make barcode wifi link",
+  "qr-scanner": "qrcode read decode camera scan",
+  "word-counter": "characters count words reading time",
+  "text-formatter": "case uppercase lowercase clean trim",
+  "gst-calculator": "tax vat india invoice",
+  "emi-calculator": "loan mortgage interest monthly payment",
+  "percentage-calculator": "percent discount increase decrease",
+  "age-calculator": "birthday dob years",
+  "unit-converter": "length weight temperature convert metric",
+  "json-formatter": "pretty validate beautify minify",
+  "json-to-csv": "spreadsheet excel export convert",
+  "sql-formatter": "query beautify pretty mysql postgres",
+};
+
+/** Every word of the query must match somewhere in the tool's searchable text. */
 export function searchTools(query: string): ToolMetadata[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return TOOLS_REGISTRY;
-  return TOOLS_REGISTRY.filter(
-    (t) =>
-      t.name.toLowerCase().includes(q) ||
-      t.description.toLowerCase().includes(q) ||
-      t.category.toLowerCase().includes(q) ||
-      t.slug.toLowerCase().includes(q)
-  );
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return TOOLS_REGISTRY;
+  return TOOLS_REGISTRY.filter((t) => {
+    const haystack = [t.name, t.description, CATEGORY_MAP[t.category].name, t.slug.replace(/-/g, " "), SEARCH_ALIASES[t.slug] ?? ""]
+      .join(" ")
+      .toLowerCase();
+    return terms.every((term) => haystack.includes(term));
+  });
 }

@@ -1,29 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { Landmark, PieChart, Info } from "lucide-react";
+import { Landmark, Info } from "lucide-react";
+import { calculateEmi } from "@/lib/calculators";
 
 export function EmiCalculatorTool() {
   const [principal, setPrincipal] = useState<number>(2500000);
   const [interestRate, setInterestRate] = useState<number>(8.5);
   const [tenureYears, setTenureYears] = useState<number>(15);
-  const [currency, setCurrency] = useState<string>("USD ($)");
+  const [currency, setCurrency] = useState<string>("INR (₹)");
 
-  // EMI formula: E = P * r * (1 + r)^n / ((1 + r)^n - 1)
-  const monthlyRate = interestRate / 12 / 100;
   const totalMonths = tenureYears * 12;
 
-  let emi = 0;
-  let totalPayment = 0;
-  let totalInterest = 0;
-
-  if (principal > 0 && interestRate > 0 && totalMonths > 0) {
-    emi =
-      (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-      (Math.pow(1 + monthlyRate, totalMonths) - 1);
-    totalPayment = emi * totalMonths;
-    totalInterest = totalPayment - principal;
-  }
+  const { emi, totalPayment, totalInterest } = calculateEmi(principal, interestRate, totalMonths);
 
   const principalRatio = totalPayment > 0 ? (principal / totalPayment) * 100 : 50;
   const interestRatio = totalPayment > 0 ? (totalInterest / totalPayment) * 100 : 50;
@@ -36,7 +25,7 @@ export function EmiCalculatorTool() {
       <div className="lg:col-span-7 space-y-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Landmark className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C]" /> Loan Parameters
+            <Landmark className="w-4 h-4 text-gold dark:text-gold-soft" /> Loan Parameters
           </h3>
           <select
             value={currency}
@@ -52,21 +41,21 @@ export function EmiCalculatorTool() {
         {/* Principal Slider & Input */}
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="emicalculator-loan-amount-1" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Loan Amount ({symbol})
             </label>
-            <span className="text-sm font-bold font-mono text-[#9E8A63] dark:text-[#D4C39C]">
+            <span className="text-sm font-bold font-mono text-gold dark:text-gold-soft">
               {symbol}{principal.toLocaleString()}
             </span>
           </div>
-          <input
+          <input id="emicalculator-loan-amount-1"
             type="range"
             min="10000"
             max="20000000"
             step="10000"
             value={principal}
             onChange={(e) => setPrincipal(Number(e.target.value))}
-            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#141517] dark:accent-[#D4C39C]"
+            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ink dark:accent-gold-soft"
           />
           <input
             type="number"
@@ -79,42 +68,42 @@ export function EmiCalculatorTool() {
         {/* Interest Rate */}
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="emicalculator-annual-interest-rate-2" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Annual Interest Rate (%)
             </label>
-            <span className="text-sm font-bold font-mono text-[#9E8A63] dark:text-[#D4C39C]">
+            <span className="text-sm font-bold font-mono text-gold dark:text-gold-soft">
               {interestRate}%
             </span>
           </div>
-          <input
+          <input id="emicalculator-annual-interest-rate-2"
             type="range"
-            min="1"
+            min="0"
             max="25"
             step="0.1"
             value={interestRate}
             onChange={(e) => setInterestRate(Number(e.target.value))}
-            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#141517] dark:accent-[#D4C39C]"
+            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ink dark:accent-gold-soft"
           />
         </div>
 
         {/* Tenure Years */}
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="emicalculator-loan-tenure-years-3" className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Loan Tenure (Years)
             </label>
-            <span className="text-sm font-bold font-mono text-[#9E8A63] dark:text-[#D4C39C]">
+            <span className="text-sm font-bold font-mono text-gold dark:text-gold-soft">
               {tenureYears} Years ({totalMonths} Months)
             </span>
           </div>
-          <input
+          <input id="emicalculator-loan-tenure-years-3"
             type="range"
             min="1"
             max="30"
             step="1"
             value={tenureYears}
             onChange={(e) => setTenureYears(Number(e.target.value))}
-            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#141517] dark:accent-[#D4C39C]"
+            className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-ink dark:accent-gold-soft"
           />
         </div>
       </div>
@@ -126,11 +115,11 @@ export function EmiCalculatorTool() {
             Payment Breakdown
           </h4>
 
-          <div className="p-4 rounded-2xl bg-[#F4F0E6]/60 dark:bg-zinc-800/60 border border-[#E2DDD0] dark:border-zinc-700 text-center mb-6">
-            <p className="text-xs text-[#141517] dark:text-[#F4F0E6] font-medium">
+          <div className="p-4 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center mb-6">
+            <p className="text-xs text-ink dark:text-ivory font-medium">
               Monthly EMI Payment
             </p>
-            <p className="text-3xl font-black text-[#141517] dark:text-[#F4F0E6] font-mono mt-1">
+            <p className="text-3xl font-black text-ink dark:text-ivory font-mono mt-1">
               {symbol}{Math.round(emi).toLocaleString()}
             </p>
           </div>
@@ -159,7 +148,7 @@ export function EmiCalculatorTool() {
           {/* Visual Ratio Bar */}
           <div className="mt-6 space-y-2">
             <div className="flex justify-between text-[11px] font-semibold">
-              <span className="text-[#9E8A63] dark:text-[#D4C39C]">
+              <span className="text-gold dark:text-gold-soft">
                 Principal ({principalRatio.toFixed(1)}%)
               </span>
               <span className="text-purple-600 dark:text-purple-400">
@@ -167,14 +156,14 @@ export function EmiCalculatorTool() {
               </span>
             </div>
             <div className="h-3 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex">
-              <div style={{ width: `${principalRatio}%` }} className="bg-[#141517] dark:bg-[#D4C39C] h-full" />
+              <div style={{ width: `${principalRatio}%` }} className="bg-ink dark:bg-gold-soft h-full" />
               <div style={{ width: `${interestRatio}%` }} className="bg-purple-500 h-full" />
             </div>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500 flex items-center gap-2">
-          <Info className="w-4 h-4 text-[#9E8A63] dark:text-[#D4C39C] shrink-0" />
+          <Info className="w-4 h-4 text-gold dark:text-gold-soft shrink-0" />
           <span>Calculated using standard reducing balance financial amortization formulas.</span>
         </div>
       </div>
