@@ -111,7 +111,7 @@ export function EmiCalculatorTool() {
       {/* Results */}
       <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-6">
         <div>
-          <h4 className="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-4">
+          <h4 className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-4">
             Payment Breakdown
           </h4>
 

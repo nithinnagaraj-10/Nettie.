@@ -209,7 +209,7 @@ export function PdfToJpgTool() {
                   <span className="px-2.5 py-1 rounded-lg bg-ivory dark:bg-zinc-800 text-ink dark:text-ivory font-bold text-xs">
                     Page {img.pageIndex}
                   </span>
-                  <span className="text-[10px] uppercase font-semibold text-zinc-400">
+                  <span className="text-[10px] font-semibold text-zinc-400">
                     JPG
                   </span>
                 </div>

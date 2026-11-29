@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { NettieLogo } from "@/components/ui/NettieLogo";
-import { MadeInIndiaBadge } from "@/components/ui/MadeInIndiaBadge";
 
 export function Footer() {
   return (
@@ -18,9 +17,7 @@ export function Footer() {
               Useful tools without unnecessary friction. Free, no account, no cookies, no analytics. Everyday tools run on your device; AI tools are clearly labelled.
             </p>
 
-            <div className="pt-1">
-              <MadeInIndiaBadge />
-            </div>
+            <p className="text-muted dark:text-zinc-400">Made in India.</p>
           </div>
 
           {/* Categories */}

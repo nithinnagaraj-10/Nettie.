@@ -12,8 +12,8 @@ export function HomeToolGrid() {
   return (
     <section aria-labelledby="tools-heading" className="space-y-6">
       <div className="flex items-center justify-between border-b border-line dark:border-line-dark pb-3 flex-wrap gap-3">
-        <h2 id="tools-heading" className="text-xs uppercase font-extrabold tracking-wider text-ink dark:text-ivory">
-          Tools
+        <h2 id="tools-heading" className="text-lg font-bold text-ink dark:text-ivory">
+          All tools
         </h2>
         <CategoryFilter value={cat} onChange={setCat} />
       </div>

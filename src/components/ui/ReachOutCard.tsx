@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Check, Copy, MessageSquare, ArrowUpRight, X, Send, ShieldCheck } from "lucide-react";
+import { Mail, Check, Copy, ArrowUpRight, X, Send, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 interface ReachOutCardProps {
@@ -40,15 +40,11 @@ export function ReachOutCard({ email = "support@nettie.app" }: ReachOutCardProps
     <>
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-coal border border-line dark:border-line-dark shadow-2xs space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
-            <MessageSquare className="w-4 h-4" />
-            <span>Direct Transparency Channel</span>
-          </div>
           <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
             Questions this page didn&apos;t answer?
           </h3>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Reach out — we&apos;d rather explain it plainly than bury it in fine print. Our engineering & privacy team responds directly to <strong className="text-zinc-900 dark:text-zinc-100">{email}</strong>.
+            Write to us and a real person will reply. Email <strong className="text-zinc-900 dark:text-zinc-100">{email}</strong>.
           </p>
         </div>
 

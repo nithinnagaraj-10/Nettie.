@@ -54,7 +54,7 @@ export function AgeCalculatorTool() {
       {stats && (
         <div className="space-y-6">
           <div className="p-8 rounded-2xl bg-ivory/60 dark:bg-zinc-800/60 border border-line dark:border-zinc-700 text-center">
-            <p className="text-xs font-semibold text-ink dark:text-ivory uppercase tracking-wider">
+            <p className="text-xs font-semibold text-ink dark:text-ivory">
               Exact Age
             </p>
             <p className="text-3xl sm:text-5xl font-black text-ink dark:text-ivory font-mono mt-2">

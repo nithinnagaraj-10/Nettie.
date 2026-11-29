@@ -25,7 +25,7 @@ export function PercentageCalculatorTool() {
     <div className="space-y-6">
       {/* Mode 1 */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-4">
-        <h4 className="text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-gold dark:text-gold-soft">
           Mode 1: Calculate Percentage Amount
         </h4>
         <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
@@ -58,7 +58,7 @@ export function PercentageCalculatorTool() {
 
       {/* Mode 2 */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-4">
-        <h4 className="text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-gold dark:text-gold-soft">
           Mode 2: Calculate Percentage Proportion
         </h4>
         <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
@@ -90,7 +90,7 @@ export function PercentageCalculatorTool() {
 
       {/* Mode 3 */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-4">
-        <h4 className="text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-gold dark:text-gold-soft">
           Mode 3: Percentage Increase / Decrease
         </h4>
         <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">

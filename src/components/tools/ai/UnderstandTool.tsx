@@ -84,13 +84,8 @@ function toMarkdown(meta: UnderstandMeta | null, r: Partial<UnderstandResult>): 
   return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
-function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
-  return (
-    <h3 className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-gold dark:text-gold-soft">
-      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-      {children}
-    </h3>
-  );
+function SectionTitle({ children }: { icon?: unknown; children: React.ReactNode }) {
+  return <h3 className="text-sm font-bold text-ink dark:text-ivory">{children}</h3>;
 }
 
 function Skeleton({ lines = 3 }: { lines?: number }) {
@@ -346,9 +341,7 @@ export function UnderstandTool() {
             <div className="p-5 sm:p-7 space-y-7">
               <header className="space-y-2">
                 {result.contentType ? (
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sand dark:bg-zinc-800 text-ink dark:text-ivory">
-                    {result.contentType}
-                  </span>
+                  <p className="text-xs text-muted dark:text-zinc-400">{result.contentType}</p>
                 ) : null}
                 {result.title ? (
                   <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-ink dark:text-ivory leading-tight">{result.title}</h2>

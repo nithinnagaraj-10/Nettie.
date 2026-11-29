@@ -68,7 +68,7 @@ export function JsonToCsvTool() {
       {csvOutput && (
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-4">
           <div className="flex justify-between items-center">
-            <h4 className="text-xs font-bold text-gold dark:text-gold-soft uppercase tracking-wider">
+            <h4 className="text-xs font-bold text-gold dark:text-gold-soft">
               Generated CSV Output
             </h4>
             <div className="flex gap-2">

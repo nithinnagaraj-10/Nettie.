@@ -31,7 +31,7 @@ export function LanguageSelect({
   ];
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-[11px] font-bold uppercase tracking-wider text-muted dark:text-zinc-400">
+      <label htmlFor={id} className="block text-xs font-semibold text-muted dark:text-zinc-400">
         {label}
       </label>
       <div className="relative">

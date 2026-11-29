@@ -59,7 +59,7 @@ export function WordCounterTool() {
             key={stat.label}
             className="p-4 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark shadow-2xs text-center"
           >
-            <p className="text-[11px] font-semibold text-muted dark:text-zinc-400 uppercase tracking-wider">
+            <p className="text-[11px] font-semibold text-muted dark:text-zinc-400">
               {stat.label}
             </p>
             <p className="text-2xl sm:text-3xl font-black text-ink dark:text-ivory mt-1">

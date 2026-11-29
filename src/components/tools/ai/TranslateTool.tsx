@@ -314,7 +314,7 @@ export function TranslateTool() {
 
         {hasPdf && (
           <fieldset className="space-y-2">
-            <legend className="text-[11px] font-bold uppercase tracking-wider text-muted dark:text-zinc-400">Layout</legend>
+            <legend className="text-xs font-semibold text-muted dark:text-zinc-400">Layout</legend>
             <div className="grid sm:grid-cols-2 gap-2">
               {(
                 [

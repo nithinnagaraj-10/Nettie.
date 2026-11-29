@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <div className="max-w-4xl mx-auto py-12 space-y-10 text-center">
       <div className="space-y-3">
-        <p className="text-xs uppercase font-extrabold tracking-widest text-gold dark:text-gold-soft">404</p>
         <h1 className="text-3xl sm:text-5xl font-black text-ink dark:text-ivory tracking-tight">This page doesn&apos;t exist</h1>
         <p className="text-sm text-muted dark:text-zinc-400">The link may be old, or the address may have a typo.</p>
         <Link

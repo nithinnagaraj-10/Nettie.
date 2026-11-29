@@ -15,9 +15,6 @@ export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; he
           <div className="p-2.5 rounded-xl bg-ivory dark:bg-zinc-800/80">
             <NettieToolmark slug={tool.slug} size="md" />
           </div>
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted dark:text-zinc-400">
-            {tool.processingMode === "server" ? "AI" : "On device"}
-          </span>
         </div>
         <div>
           <Heading className="font-bold text-base text-ink dark:text-ivory group-hover:text-gold dark:group-hover:text-gold-soft transition-colors">

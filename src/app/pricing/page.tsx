@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, Cpu, HeartHandshake, ServerOff, Shield } from "lucide-react";
+import { CheckCircle2, Cpu, HeartHandshake, ServerOff } from "lucide-react";
 import { ReachOutCard } from "@/components/ui/ReachOutCard";
 import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const INCLUDED = [
-  `All ${TOOLS_REGISTRY.length} tools, with no daily limits`,
+  `All ${TOOLS_REGISTRY.length} tools, free to use`,
   "No account, email, or sign-up",
   "No watermarks on your files",
   "No ads and no tracking scripts",
@@ -26,10 +26,6 @@ export default function PricingPage() {
   return (
     <div className="space-y-12 max-w-4xl mx-auto pb-12">
       <header className="space-y-4 text-center sm:text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory dark:bg-zinc-800 text-ink dark:text-ivory border border-line dark:border-zinc-700">
-          <Shield className="w-4 h-4 text-gold dark:text-gold-soft" aria-hidden="true" />
-          <span>Honest business model</span>
-        </div>
         <h1 className="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight">
           Every tool is free. No catch.
         </h1>

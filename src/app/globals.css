@@ -70,33 +70,6 @@ body {
   color: var(--accent-teal);
 }
 
-@keyframes flowTriColor {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-flow-tricolor {
-  background: linear-gradient(90deg, #FF9933 0%, #F4F0E6 33%, #10B981 66%, #FF9933 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: flowTriColor 5s ease infinite;
-}
-
-.dark .animate-flow-tricolor {
-  background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 33%, #10B981 66%, #FF9933 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: flowTriColor 5s ease infinite;
-}
 
 /* ── Global Focus & Accent Overrides ── */
 /* Eliminates the browser-default green focus ring on all form elements */

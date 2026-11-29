@@ -172,7 +172,7 @@ export function CompressPdfTool() {
           </div>
 
           <fieldset className="space-y-3">
-            <legend className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-3">
+            <legend className="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-3">
               Compression level
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

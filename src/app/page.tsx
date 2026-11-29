@@ -25,9 +25,6 @@ export default function HomePage() {
 
       <section className="text-center space-y-5 pt-2 sm:pt-4">
         <div className="space-y-3">
-          <p className="text-xs uppercase font-extrabold tracking-widest text-gold dark:text-gold-soft">
-            Little things, handled.
-          </p>
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-ink dark:text-ivory leading-[1.08] max-w-3xl mx-auto">
             Simple tools for everyday digital work.
           </h1>
@@ -68,7 +65,6 @@ export default function HomePage() {
               <span className="p-2.5 rounded-xl bg-white/10 dark:bg-ink/10 [&_svg]:text-gold-soft dark:[&_svg]:text-gold">
                 <NettieToolmark slug={f.slug} size="lg" />
               </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest opacity-70">AI · New</span>
             </div>
             <h3 className="mt-5 text-2xl font-black tracking-tight">{f.title}</h3>
             <p className="font-semibold">{f.line}</p>
@@ -87,7 +83,6 @@ export default function HomePage() {
         className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark space-y-6"
       >
         <div className="space-y-2">
-          <p className="text-xs uppercase font-extrabold tracking-wider text-gold dark:text-gold-soft">Private by design</p>
           <h2 id="private-by-design" className="text-2xl font-black text-ink dark:text-ivory tracking-tight">
             Everyday tools run on your device. AI tools never keep your content.
           </h2>

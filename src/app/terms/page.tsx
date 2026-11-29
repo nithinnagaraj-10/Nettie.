@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow="Legal"
       title="Terms of use"
       updated="29 November 2026"
       intro={<p>By using NETTIE. you agree to these terms. They&apos;re short because the service is simple.</p>}

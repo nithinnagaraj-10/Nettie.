@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function AcceptableUsePage() {
   return (
     <LegalPage
-      eyebrow="Safety"
       title="Acceptable use policy"
       updated="29 November 2026"
       intro={
