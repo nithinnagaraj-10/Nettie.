@@ -66,7 +66,10 @@ export async function POST(request: Request) {
         send({ type: "meta", meta });
         send({ type: "stage", stage: "writing" });
 
-        const result = streamUnderstanding(source, prepared.body, language, prepared.truncated);
+        let streamError: unknown = null;
+        const result = streamUnderstanding(source, prepared.body, language, prepared.truncated, (e) => {
+          streamError ??= e;
+        });
         let last = 0;
         for await (const partial of result.partialOutputStream) {
           const now = Date.now();
@@ -75,15 +78,21 @@ export async function POST(request: Request) {
             last = now;
           }
         }
-        const data = (await result.output) as UnderstandResult;
+        let data: UnderstandResult;
+        try {
+          data = (await result.output) as UnderstandResult;
+        } catch (e) {
+          // The real cause of a failed stream is only reported through onError.
+          throw streamError ?? e;
+        }
         send({ type: "done", data });
         if (cacheKey) await cacheSet(cacheKey, { meta, data }, CACHE_TTL);
         metric("understand.request", 1, { outcome: "success", kind: source.kind });
         metric("understand.latency_ms", Date.now() - started, { kind: source.kind });
       } catch (err) {
         const res = errorResponse(err);
-        const payload = (await res.json()) as { error: string; code?: string };
-        send({ type: "error", error: payload.error, code: payload.code });
+        const payload = (await res.json()) as { error: string; code?: string; ref?: string };
+        send({ type: "error", error: payload.error, code: payload.code, ...(payload.ref ? { ref: payload.ref } : {}) } as UnderstandEvent);
         metric("understand.request", 1, { outcome: payload.code ?? "error" });
       } finally {
         try {

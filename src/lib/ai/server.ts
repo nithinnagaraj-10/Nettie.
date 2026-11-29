@@ -87,8 +87,10 @@ export function errorResponse(err: unknown): Response {
       );
     }
   }
+  // The error class name (never the message) helps diagnose failures without leaking details.
+  const ref = err instanceof Error ? err.name : typeof err;
   return Response.json(
-    { error: "Something went wrong while processing. Please try again.", code: "server_error" },
+    { error: "Something went wrong while processing. Please try again.", code: "server_error", ref },
     { status: 500 }
   );
 }

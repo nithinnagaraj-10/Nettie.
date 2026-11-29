@@ -70,12 +70,19 @@ export async function prepareSourceForModel(src: SourceDocument, onCondensing: (
   return { body: `(The source was very long, so here are faithful section-by-section notes of the full text.)\n\n${notes}`, condensed: true, truncated };
 }
 
-export function streamUnderstanding(src: SourceDocument, body: string, targetLang: string, truncated: boolean) {
+export function streamUnderstanding(
+  src: SourceDocument,
+  body: string,
+  targetLang: string,
+  truncated: boolean,
+  onError?: (error: unknown) => void
+) {
   const lang = languageName(targetLang);
   return streamText({
     model: MODELS.quality,
     maxOutputTokens: 4000,
     output: Output.object({ schema: understandSchema }),
+    onError: ({ error }) => onError?.(error),
     system: [
       `You are an expert editor and explainer who helps people understand content in a language they read comfortably.`,
       `Write EVERY field in natural, fluent ${lang}, as a skilled native writer would — not a word-by-word translation. (Only "sourceLanguage" stays in English.)`,
