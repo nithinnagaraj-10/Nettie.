@@ -1,6 +1,6 @@
 import { generateText, Output } from "ai";
 import { metric } from "@vercel/functions";
-import { consumeQuota, errorResponse, guard, MODELS, UserFacingError } from "@/lib/ai/server";
+import { consumeQuota, errorResponse, guard, MODELS, aiProviderOptions, UserFacingError } from "@/lib/ai/server";
 import { isSupportedLanguage, languageName, LANGUAGE_BY_CODE } from "@/lib/ai/languages";
 import {
   analysisSchema,
@@ -23,6 +23,7 @@ async function analyze(req: AnalyzeRequest) {
   if (sample.trim().length < 2) throw new UserFacingError("The document has no text to translate.");
   const { output } = await generateText({
     model: MODELS.quality,
+    providerOptions: aiProviderOptions(MODELS.quality),
     maxOutputTokens: 3000,
     output: Output.object({ schema: analysisSchema }),
     system: `You are a senior translation project manager preparing a document for professional translation into ${target}. ${SAFETY}`,
@@ -83,6 +84,7 @@ async function translateBatch(req: TranslateBatchRequest, segments: Segment[]) {
   const run = async (segs: Segment[]) => {
     const { output } = await generateText({
       model: MODELS.quality,
+      providerOptions: aiProviderOptions(MODELS.quality),
       maxOutputTokens: 16_000,
       temperature: 0.2,
       output: Output.object({ schema: translationBatchSchema }),

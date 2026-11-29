@@ -12,11 +12,32 @@ import { APICallError } from "ai";
  * automatically (OIDC); locally set AI_GATEWAY_API_KEY.
  */
 export const MODELS = {
-  /** Translation, OCR, final summaries: quality matters most. */
-  quality: process.env.AI_MODEL_QUALITY || "anthropic/claude-sonnet-5.5",
-  /** Note-taking over very long sources (map step): cheap and fast. */
-  fast: process.env.AI_MODEL_FAST || "anthropic/claude-haiku-5.5",
+  /**
+   * Translation, OCR, final explanations. Gemini 2.5 Flash: strong multilingual + Indic quality,
+   * vision for OCR, low cost, and available on AI Gateway's free tier. With paid credits,
+   * AI_MODEL_QUALITY=anthropic/claude-sonnet-5.5 gives the highest translation quality.
+   */
+  quality: process.env.AI_MODEL_QUALITY || "google/gemini-2.5-flash",
+  /** Note-taking over very long sources (map step), and the fallback if the main model fails. */
+  fast: process.env.AI_MODEL_FAST || "google/gemini-2.5-flash-lite",
 } as const;
+
+/**
+ * Options for every AI call:
+ * - gateway: only route to providers with zero data retention that don't train on prompts,
+ *   and fall back to the fast model if the main one is unavailable;
+ * - google: no hidden "thinking" tokens (faster, cheaper; these tasks don't need it).
+ */
+export function aiProviderOptions(model: string = MODELS.quality) {
+  return {
+    gateway: {
+      zeroDataRetention: true,
+      disallowPromptTraining: true,
+      ...(model !== MODELS.fast ? { models: [MODELS.fast] } : {}),
+    },
+    google: { thinkingConfig: { thinkingBudget: 0 } },
+  };
+}
 
 export function isAiConfigured(): boolean {
   return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);

@@ -1,6 +1,6 @@
 import { generateText, Output } from "ai";
 import { metric } from "@vercel/functions";
-import { consumeQuota, errorResponse, guard, MODELS, UserFacingError } from "@/lib/ai/server";
+import { consumeQuota, errorResponse, guard, MODELS, aiProviderOptions, UserFacingError } from "@/lib/ai/server";
 import { languageName } from "@/lib/ai/languages";
 import { MAX_OCR_BYTES, ocrSchema } from "@/lib/translate/schema";
 
@@ -26,6 +26,7 @@ export async function POST(request: Request) {
 
     const { output } = await generateText({
       model: MODELS.quality,
+      providerOptions: aiProviderOptions(MODELS.quality),
       maxOutputTokens: 12_000,
       temperature: 0,
       output: Output.object({ schema: ocrSchema }),

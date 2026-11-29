@@ -6,6 +6,5 @@ initBotId({
     { path: "/api/understand", method: "POST" },
     { path: "/api/translate", method: "POST" },
     { path: "/api/ocr", method: "POST" },
-    { path: "/api/model-probe", method: "POST" },
   ],
 });

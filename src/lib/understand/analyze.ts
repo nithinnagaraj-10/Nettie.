@@ -1,6 +1,6 @@
 import "server-only";
 import { generateText, streamText, Output } from "ai";
-import { MODELS, mapWithConcurrency } from "@/lib/ai/server";
+import { MODELS, aiProviderOptions, mapWithConcurrency } from "@/lib/ai/server";
 import { languageName } from "@/lib/ai/languages";
 import { understandSchema, type UnderstandResult } from "./schema";
 import type { SourceDocument } from "./extract";
@@ -51,6 +51,7 @@ async function condense(src: SourceDocument, chunks: string[]): Promise<string> 
   const notes = await mapWithConcurrency(chunks, 4, async (chunk, i) => {
     const { text } = await generateText({
       model: MODELS.fast,
+      providerOptions: aiProviderOptions(MODELS.fast),
       maxOutputTokens: 1800,
       system: `You take precise working notes on part of a longer document so another editor can summarise the whole. ${SAFETY}`,
       prompt: `${describeSource(src)}\n\nThis is part ${i + 1} of ${chunks.length}.\n\nWrite dense bullet-point notes in English covering every important claim, argument, name, date, number, event and conclusion in this part. Copy figures and names exactly. Do not add anything that isn't in the text.\n\n<SOURCE>\n${chunk}\n</SOURCE>`,
@@ -80,6 +81,7 @@ export function streamUnderstanding(
   const lang = languageName(targetLang);
   return streamText({
     model: MODELS.quality,
+    providerOptions: aiProviderOptions(MODELS.quality),
     maxOutputTokens: 4000,
     output: Output.object({ schema: understandSchema }),
     onError: ({ error }) => onError?.(error),
