@@ -21,9 +21,10 @@ labelled and store nothing. No accounts, cookies or analytics.
 
 - [Next.js 16](https://nextjs.org) App Router, React 19, TypeScript (strict), Tailwind CSS 4
 - In-browser processing: `pdf-lib`, `pdfjs-dist`, `mammoth`, `docx`, `jszip`, `jsqr`, `qrcode`, `sql-formatter`
-- AI: [AI SDK 7](https://ai-sdk.dev) through **Vercel AI Gateway** → Anthropic Claude (Sonnet 5.5 for translation,
-  OCR and explanations; Haiku 5.5 for condensing very long sources). Link extraction: `@mozilla/readability` +
-  `linkedom`, `unpdf` for PDFs, YouTube captions via YouTube's player API.
+- AI: [AI SDK 7](https://ai-sdk.dev) through **Vercel AI Gateway** → Google **Gemini 2.5 Flash** (translation, OCR,
+  explanations) and **Gemini 2.5 Flash-Lite** (condensing very long sources; automatic fallback). Both work on AI
+  Gateway's free tier. Models are configurable (see below). Link extraction: `@mozilla/readability` + `linkedom`,
+  `unpdf` for PDFs, YouTube captions via YouTube's player API.
 - Abuse protection: Vercel BotID on AI endpoints, per-visitor daily quotas in Vercel Runtime Cache, AI Gateway budget
 - Every tool is a separately code-split chunk (`src/components/tools/ToolResolver.tsx`)
 - Unit tests with Vitest (+ jsdom for the DOCX engine)
@@ -64,8 +65,8 @@ npm run dev        # http://localhost:3000
 
 The AI tools use **Vercel AI Gateway**. Everything else works without it.
 
-1. In the Vercel dashboard → your team → **AI Gateway**, make sure AI Gateway is enabled with credits/billing.
-   **Set a monthly budget** there — it's the hard cap on spend.
+1. In the Vercel dashboard → the team that owns the project → **AI Gateway**. The default Gemini models work on the
+   free tier. For higher volume (or Claude), add credits and **set a monthly budget** — it's the hard cap on spend.
 2. **On Vercel deployments nothing else is needed**: the gateway authenticates with the project's OIDC token
    automatically.
 3. **Locally**, either run `vercel env pull` (gets a short-lived OIDC token) or create an API key under AI Gateway →
@@ -80,16 +81,18 @@ AI_GATEWAY_API_KEY=your_key_here
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `AI_GATEWAY_API_KEY` | — | Local development only (Vercel uses OIDC). |
-| `AI_MODEL_QUALITY` | `anthropic/claude-sonnet-5.5` | Translation, OCR, explanations. |
-| `AI_MODEL_FAST` | `anthropic/claude-haiku-5.5` | Condensing very long sources. |
+| `AI_MODEL_QUALITY` | `google/gemini-2.5-flash` | Translation, OCR, explanations. With paid credits, `anthropic/claude-sonnet-5.5` gives the best translation quality. |
+| `AI_MODEL_FAST` | `google/gemini-2.5-flash-lite` | Condensing very long sources; fallback if the main model fails. |
+| `AI_REQUIRE_ZDR` | `false` | `true` routes only to providers with zero data retention that don't train on prompts (paid AI Gateway only). |
 | `AI_DAILY_LIMIT_UNDERSTAND` | `30` | Links per visitor per day. |
 | `AI_DAILY_LIMIT_TRANSLATE_CHARS` | `400000` | Characters translated per visitor per day (~130 pages). |
 | `AI_DAILY_LIMIT_OCR_PAGES` | `60` | Scanned pages/images per visitor per day. |
 | `AI_LIMIT_SALT` | `nettie` | Salt for the hashed visitor id used by quotas. Set a random value in production. |
 | `NEXT_PUBLIC_SITE_URL` | Vercel production URL | Canonical URL for metadata, sitemap and robots. |
 
-**Approximate cost** (Sonnet 5.5 pricing at the time of writing): a 10-page text document ≈ ₹10–20 to translate; a
-scanned page adds ≈ ₹1–2 for OCR; a typical article explanation ≈ ₹1–3. Cached link explanations are free.
+**Approximate cost** with the default Gemini 2.5 Flash (at the time of writing): a 10-page document ≈ ₹1–2 to
+translate; a scanned page ≈ ₹0.2; a typical article explanation ≈ ₹0.2–0.5. Cached link explanations are free.
+On the free tier, usage is limited by AI Gateway's free allowance.
 
 | Script | What it does |
 | --- | --- |

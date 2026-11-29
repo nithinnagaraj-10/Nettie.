@@ -137,7 +137,7 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             {tool.processingMode === "server" ? (
               <>
-                This AI tool sends the extracted text (and page images for scans) to our server and AI provider over an encrypted connection to process it. Nothing is stored or used for training.{" "}
+                This AI tool sends the extracted text (and page images for scans) to our server and AI provider over an encrypted connection to process it. We don&apos;t store any of it.{" "}
                 <Link href="/privacy#ai-tools" className="underline font-semibold">
                   Details
                 </Link>

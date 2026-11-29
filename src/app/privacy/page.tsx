@@ -58,9 +58,9 @@ export default function PrivacyPage() {
             cached.
           </li>
           <li>
-            <strong>Not stored, not used for training.</strong> We don&apos;t keep your documents, extracted text or
-            translations. Requests go through Vercel AI Gateway to Anthropic&apos;s Claude models, which do not train on
-            API data.
+            <strong>Not stored by us.</strong> We don&apos;t keep your documents, extracted text or translations.
+            Requests go through Vercel AI Gateway to the AI model provider (currently Google&apos;s Gemini models), which
+            processes them under Vercel&apos;s agreements with that provider.
           </li>
           <li>
             <strong>Fair-use limits.</strong> To keep the AI tools free, we count daily usage per visitor using a one-way
@@ -131,9 +131,9 @@ export default function PrivacyPage() {
               <td>Standard request logs; for AI tools, the text being processed, in transit</td>
             </tr>
             <tr>
-              <td>Anthropic PBC (Claude AI models)</td>
+              <td>Google (Gemini AI models, via Vercel AI Gateway)</td>
               <td>Translation, text recognition and explanations — AI tools only</td>
-              <td>The text or page images of that request only; not used for training</td>
+              <td>The text or page images of that request only</td>
             </tr>
           </tbody>
         </table>

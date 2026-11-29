@@ -109,7 +109,7 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
       {
         question: "Are my files uploaded and stored?",
         answer:
-          "Text is extracted in your browser; only the text (and page images for scans) is sent over an encrypted connection to the AI service for translation. Nothing is stored and nothing is used to train models. Your translated files are built in your browser.",
+          "Text is extracted in your browser; only the text (and page images for scans) is sent over an encrypted connection to the AI service for translation. We don't store any of it, and your translated files are built in your browser. Don't use it for documents you aren't allowed to share with a third-party service.",
       },
       {
         question: "Which languages are supported?",
