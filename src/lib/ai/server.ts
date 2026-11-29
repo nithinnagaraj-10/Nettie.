@@ -24,15 +24,17 @@ export const MODELS = {
 
 /**
  * Options for every AI call:
- * - gateway: only route to providers with zero data retention that don't train on prompts,
- *   and fall back to the fast model if the main one is unavailable;
+ * - gateway: fall back to the fast model if the main one is unavailable. With paid AI Gateway
+ *   credits, set AI_REQUIRE_ZDR=true to route only to providers with zero data retention that
+ *   don't train on prompts (this filter isn't available on the free tier);
  * - google: no hidden "thinking" tokens (faster, cheaper; these tasks don't need it).
  */
+export const REQUIRE_ZDR = process.env.AI_REQUIRE_ZDR === "true";
+
 export function aiProviderOptions(model: string = MODELS.quality) {
   return {
     gateway: {
-      zeroDataRetention: true,
-      disallowPromptTraining: true,
+      ...(REQUIRE_ZDR ? { zeroDataRetention: true, disallowPromptTraining: true } : {}),
       ...(model !== MODELS.fast ? { models: [MODELS.fast] } : {}),
     },
     google: { thinkingConfig: { thinkingBudget: 0 } },
