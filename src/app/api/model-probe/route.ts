@@ -5,14 +5,12 @@ import { guard, errorResponse } from "@/lib/ai/server";
 export const maxDuration = 60;
 
 const CANDIDATES = [
-  "anthropic/claude-haiku-5.5",
-  "google/gemini-3.1-flash-lite",
-  "google/gemini-2.5-flash-lite",
-  "openai/gpt-6-luna",
-  "openai/gpt-5-nano",
-  "alibaba/qwen3.7-flash",
-  "deepseek/deepseek-v4-flash",
-  "anthropic/claude-sonnet-5.5",
+  "google/gemini-2.5-flash",
+  "google/gemini-3-flash",
+  "google/gemini-3.5-flash-lite",
+  "google/gemma-4-31b-it",
+  "meta/llama-4-maverick",
+  "mistral/mistral-large-3",
 ];
 
 export async function POST(request: Request) {
