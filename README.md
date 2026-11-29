@@ -25,7 +25,7 @@ cookies or analytics.
 
 ## Getting started
 
-Requires Node.js 22+.
+Requires Node.js 22.13+ (CI uses Node 24).
 
 ```bash
 npm install
