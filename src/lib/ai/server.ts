@@ -52,7 +52,7 @@ export function errorResponse(err: unknown): Response {
   }
   if (gw) {
     const msg = String(gw.message ?? "");
-    const ref = `${gw.name ?? "Gateway"}:${gw.type ?? "?"}:${gw.statusCode ?? "?"}:${msg.slice(0, 220)}`; // TEMP-DIAG
+    const ref = `${gw.name ?? "Gateway"}:${gw.type ?? "?"}:${gw.statusCode ?? "?"}`;
     console.error("[ai] gateway error", ref, msg.slice(0, 300));
     if (gw.statusCode === 401 || gw.type === "authentication_error") {
       return Response.json(
@@ -60,7 +60,7 @@ export function errorResponse(err: unknown): Response {
         { status: 503 }
       );
     }
-    if (gw.statusCode === 402 || /credit|payment|billing|insufficient|top.?up/i.test(msg)) {
+    if (gw.statusCode === 402 || /credit|payment|billing|insufficient|top.?up|free tier/i.test(msg)) {
       return Response.json(
         { error: "The AI service is temporarily unavailable (AI Gateway credits or billing need attention).", code: "ai_not_configured", ref },
         { status: 503 }
