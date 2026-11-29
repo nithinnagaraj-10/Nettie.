@@ -34,7 +34,7 @@ labelled and store nothing. No accounts, cookies or analytics.
 **Translate** (`/tools/translate`) — designed so the original file never leaves the browser and AI calls stay small:
 
 1. **Extract in the browser.** PDFs: text layer with paragraph/heading/list detection and position boxes. Pages
-   with no text layer (scans) are rendered to JPEG and sent to `/api/ocr` (Claude vision; handles tables and
+   with no text layer (scans) are rendered to JPEG and sent to `/api/ocr` (Gemini vision; handles tables and
    handwriting, flags low-confidence pages). Word: text runs are read straight from the `.docx` XML. Images: OCR.
 2. **Analyse once.** `/api/translate` `analyze` reads a sample (start, middle, end) and returns the source language,
    document type, tone and a **glossary** for consistent terminology.
