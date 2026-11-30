@@ -4,9 +4,11 @@ import { HomeSearchButton } from "@/components/home/HomeSearchButton";
 import { HomeToolGrid } from "@/components/home/HomeToolGrid";
 import { RecentTools } from "@/components/home/RecentTools";
 import { SITE } from "@/lib/site";
+import { languageAlternates } from "@/lib/i18n/locales";
+import { LanguageLinks } from "@/components/layout/LanguageLinks";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: languageAlternates("") },
 };
 
 const websiteSchema = {
@@ -36,6 +38,9 @@ export default function HomePage() {
         <div className="max-w-xl mx-auto pt-2 space-y-4">
           <HomeSearchButton />
           <RecentTools />
+          <div className="flex justify-center">
+            <LanguageLinks path="" current="en" />
+          </div>
         </div>
       </section>
 

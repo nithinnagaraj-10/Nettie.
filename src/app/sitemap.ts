@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { TOOLS_REGISTRY } from "@/lib/tools-registry";
 import { SITE } from "@/lib/site";
+import { LOCALES } from "@/lib/i18n/locales";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -12,13 +13,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE.url}/acceptable-use`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
-  return [
-    ...pages,
-    ...TOOLS_REGISTRY.map((t) => ({
-      url: `${SITE.url}/tools/${t.slug}`,
+  const langs = (path: string) => ({
+    languages: Object.fromEntries([["en", `${SITE.url}${path || "/"}`], ...LOCALES.map((l) => [l, `${SITE.url}/${l}${path}`])]),
+  });
+  const localizedHomes = LOCALES.map((l) => ({
+    url: `${SITE.url}/${l}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+    alternates: langs(""),
+  }));
+  const toolPages = TOOLS_REGISTRY.flatMap((t) =>
+    ["", ...LOCALES.map((l) => `/${l}`)].map((prefix) => ({
+      url: `${SITE.url}${prefix}/tools/${t.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: t.popular ? 0.8 : 0.7,
-    })),
-  ];
+      priority: prefix ? 0.6 : t.popular ? 0.8 : 0.7,
+      alternates: langs(`/tools/${t.slug}`),
+    }))
+  );
+  return [...pages, ...localizedHomes, ...toolPages];
 }

@@ -60,11 +60,19 @@ src/
     image/             background removal (tested)
 ```
 
+### Hindi and Kannada pages
+
+Every tool also has a Hindi and Kannada landing page (`/hi/tools/<slug>`, `/kn/tools/<slug>`, plus `/hi` and
+`/kn` home pages) with native-language titles, descriptions, how-to steps and FAQs, linked to the English page with
+hreflang tags and listed in the sitemap. Copy lives in `src/lib/i18n/locales.ts`; a test fails if a tool is missing
+a translation. The tool workspaces themselves are shared (their buttons are in English for now).
+
 ### Adding a tool
 
 1. Add its metadata to `TOOLS_REGISTRY` in `src/lib/tools-registry.ts`.
 2. Create the component in `src/components/tools/<category>/`.
-3. Register it in `ToolResolver.tsx`. The page, sitemap entry and search all pick it up automatically.
+3. Register it in `ToolResolver.tsx` and `preloadTool.ts`.
+4. Add its Hindi and Kannada name/description in `src/lib/i18n/locales.ts`. Pages, sitemap and search pick it up automatically.
 
 ## Configuration
 

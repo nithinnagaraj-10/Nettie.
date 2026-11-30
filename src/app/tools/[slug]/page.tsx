@@ -8,6 +8,8 @@ import { PrivacyBadge } from "@/components/ui/PrivacyBadge";
 import { ToolResolver } from "@/components/tools/ToolResolver";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { SITE } from "@/lib/site";
+import { languageAlternates } from "@/lib/i18n/locales";
+import { LanguageLinks } from "@/components/layout/LanguageLinks";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: tool.seoTitle,
     description: tool.seoDescription,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates(url) },
     openGraph: { title: tool.seoTitle, description: tool.seoDescription, url, type: "website" },
     twitter: { title: tool.seoTitle, description: tool.seoDescription },
   };
@@ -90,6 +92,7 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
     <div className="space-y-10 max-w-5xl mx-auto">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
 
+      <div className="flex flex-wrap items-center justify-between gap-3">
       <nav aria-label="Breadcrumb">
         <ol className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <li>
@@ -109,6 +112,8 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
           </li>
         </ol>
       </nav>
+        <LanguageLinks path={`/tools/${tool.slug}`} current="en" />
+      </div>
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/80 dark:border-zinc-800/80 pb-6">
         <div className="space-y-1">

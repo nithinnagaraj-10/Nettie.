@@ -6,11 +6,26 @@ import type { ToolMetadata } from "@/lib/tools-registry";
 import { preloadTool } from "./preloadTool";
 import { NettieToolmark } from "@/components/ui/NettieToolmark";
 
-export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; headingLevel?: "h2" | "h3" }) {
+export function ToolCard({
+  tool,
+  headingLevel = "h3",
+  name,
+  description,
+  href,
+  cta = "Use tool",
+}: {
+  tool: ToolMetadata;
+  headingLevel?: "h2" | "h3";
+  /** Overrides for localized pages. */
+  name?: string;
+  description?: string;
+  href?: string;
+  cta?: string;
+}) {
   const Heading = headingLevel;
   return (
     <Link
-      href={`/tools/${tool.slug}`}
+      href={href ?? `/tools/${tool.slug}`}
       onPointerEnter={() => preloadTool(tool.slug)}
       onFocus={() => preloadTool(tool.slug)}
       onTouchStart={() => preloadTool(tool.slug)}
@@ -24,13 +39,13 @@ export function ToolCard({ tool, headingLevel = "h3" }: { tool: ToolMetadata; he
         </div>
         <div>
           <Heading className="font-bold text-base text-ink dark:text-ivory group-hover:text-gold dark:group-hover:text-gold-soft transition-colors">
-            {tool.name}
+            {name ?? tool.name}
           </Heading>
-          <p className="text-xs text-muted dark:text-zinc-400 line-clamp-2 mt-1 leading-relaxed">{tool.description}</p>
+          <p className="text-xs text-muted dark:text-zinc-400 line-clamp-2 mt-1 leading-relaxed">{description ?? tool.description}</p>
         </div>
       </div>
       <div className="pt-4 mt-3 flex items-center justify-between border-t border-ivory dark:border-zinc-800/80 text-xs font-semibold text-ink dark:text-ivory">
-        <span>Use tool</span>
+        <span>{cta}</span>
         <ArrowRight
           aria-hidden="true"
           className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-gold dark:text-gold-soft"
