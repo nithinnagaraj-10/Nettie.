@@ -1,7 +1,5 @@
 /** Starts downloading a tool's code early (on hover/focus) so it's ready when the page opens. */
 const LOADERS: Record<string, () => Promise<unknown>> = {
-  "translate": () => import("./ai/TranslateTool"),
-  "understand": () => import("./ai/UnderstandTool"),
   "merge-pdf": () => import("./pdf/MergePdfTool"),
   "split-pdf": () => import("./pdf/SplitPdfTool"),
   "compress-pdf": () => import("./pdf/CompressPdfTool"),

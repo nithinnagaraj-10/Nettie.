@@ -11,11 +11,10 @@ import { cn } from "@/lib/utils";
 import { OPEN_PALETTE_EVENT } from "@/lib/events";
 
 const NAV_LINKS = [
-  { href: "/tools/translate", label: "Translate" },
-  { href: "/tools/understand", label: "Understand" },
   { href: "/tools", label: "All Tools", exact: true },
   { href: "/history", label: "History" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/pricing", label: "Free forever" },
 ];
 
 

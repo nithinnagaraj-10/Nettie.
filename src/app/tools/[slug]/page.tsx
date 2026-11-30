@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const jsonLd = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
 
 const HOW_TO: Record<string, string[]> = {
-  ai: ["Add your files or paste a link.", "Pick the language you want.", "Watch the progress, then read, compare or download the result."],
   "pdf-documents": ["Drop your file(s) into the box above, or click to choose them.", "Adjust the options if you need to.", "Press the action button and download the result."],
   images: ["Drop an image into the box above, or click to choose one.", "Adjust quality, size or output options.", "Preview the result and download it."],
   "qr-scanning": ["Choose how you want to work (type content, upload a photo, or use your camera).", "Adjust the options.", "Copy or download the result."],
@@ -135,16 +134,7 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
             ))}
           </ol>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            {tool.processingMode === "server" ? (
-              <>
-                This AI tool sends the extracted text (and page images for scans) to our server and AI provider over an encrypted connection to process it. We don&apos;t store any of it.{" "}
-                <Link href="/privacy#ai-tools" className="underline font-semibold">
-                  Details
-                </Link>
-              </>
-            ) : (
-              "Everything happens inside your browser. Your files and inputs are never uploaded to a server."
-            )}
+            Everything happens inside your browser. Your files and inputs are never uploaded to a server.
           </p>
         </section>
 

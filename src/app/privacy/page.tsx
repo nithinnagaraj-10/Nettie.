@@ -20,10 +20,8 @@ export default function PrivacyPage() {
       updated="29 November 2026"
       intro={
         <p>
-          Short version: <strong>{TOOLS_REGISTRY.filter((t) => t.processingMode !== "server").length} of our{" "}
-          {TOOLS_REGISTRY.length} tools run entirely in your browser — your files never leave your device.</strong> The
-          two AI tools (Translate and Understand) send only what they need to an AI service, store nothing, and are
-          clearly labelled. We have no accounts, set no cookies, and run no analytics or advertising scripts.
+          Short version: <strong>your files never leave your device.</strong> All {TOOLS_REGISTRY.length} tools run
+          inside your web browser. We have no accounts, set no cookies, and run no analytics or advertising scripts.
         </p>
       }
     >
@@ -32,8 +30,8 @@ export default function PrivacyPage() {
         <p>
           When you choose a file or type into a tool, it is processed by JavaScript running in your browser tab, using
           open-source libraries such as pdf-lib, PDF.js and mammoth together with the browser&apos;s Canvas API. The
-          data stays in your device&apos;s memory only while the tab is open, and we never receive it. The only
-          exceptions are the AI tools described in section 2.
+          data stays in your device&apos;s memory only while the tab is open. We never receive it, and no tool uses
+          server-side processing.
         </p>
         <p>
           You can check this yourself: open your browser&apos;s developer tools, switch to the Network tab, and use any
@@ -41,42 +39,12 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section id="ai-tools">
-        <h2>2. The AI tools (Translate and Understand)</h2>
-        <p>These tools need a large AI model, which can&apos;t run in a browser. Here is exactly what happens:</p>
-        <ul>
-          <li>
-            <strong>Translate:</strong> your document is opened and its text extracted <em>in your browser</em>. Only
-            that text — plus an image of any page without a text layer (scans, photos) so it can be read — is sent over
-            HTTPS to our server and on to the AI model. The translated PDF, Word and text files are built back in your
-            browser. The original file itself is never uploaded.
-          </li>
-          <li>
-            <strong>Understand:</strong> our server fetches the public link you paste (or uses the text you paste),
-            extracts the readable content, and sends it to the AI model. Explanations of <em>public links</em> are cached
-            for 24 hours so the next person asking about the same link gets an instant answer; pasted text is never
-            cached.
-          </li>
-          <li>
-            <strong>Not stored by us.</strong> We don&apos;t keep your documents, extracted text or translations.
-            Requests go through Vercel AI Gateway to the AI model provider (currently Google&apos;s Gemini models), which
-            processes them under Vercel&apos;s agreements with that provider.
-          </li>
-          <li>
-            <strong>Fair-use limits.</strong> To keep the AI tools free, we count daily usage per visitor using a one-way
-            hash of your IP address (never the address itself), automatically deleted after about a day. Invisible bot
-            protection (Vercel BotID) runs on these two tools only.
-          </li>
-          <li>Don&apos;t use the AI tools for documents you aren&apos;t allowed to share with a third-party service.</li>
-        </ul>
-      </section>
-
       <section id="what-we-collect">
-        <h2>3. What we collect</h2>
+        <h2>2. What we collect</h2>
         <ul>
           <li>
-            <strong>Nothing you put into the everyday tools</strong> — no file contents, text, numbers, QR data or camera
-            images. (For the AI tools, see section 2.)
+            <strong>Nothing you put into the tools</strong> — no file contents, text, numbers, QR data or camera
+            images.
           </li>
           <li>
             <strong>No accounts, cookies, analytics or ad trackers.</strong> We don&apos;t use Google Analytics, Meta
@@ -84,7 +52,7 @@ export default function PrivacyPage() {
             Google either.
           </li>
           <li>
-            <strong>Standard web-server logs.</strong> Like every website, our hosting provider (section 5)
+            <strong>Standard web-server logs.</strong> Like every website, our hosting provider (section 4)
             automatically records basic request data — IP address, browser type, page requested and time — to deliver
             the site and protect it from abuse. We don&apos;t combine it with anything or use it to profile you.
           </li>
@@ -96,7 +64,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="on-device-storage">
-        <h2>4. What&apos;s stored on your device</h2>
+        <h2>3. What&apos;s stored on your device</h2>
         <p>We use your browser&apos;s localStorage (not cookies) for two optional conveniences:</p>
         <ul>
           <li>
@@ -115,7 +83,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="who-processes-data">
-        <h2>5. Third parties</h2>
+        <h2>4. Third parties</h2>
         <table>
           <thead>
             <tr>
@@ -126,14 +94,9 @@ export default function PrivacyPage() {
           </thead>
           <tbody>
             <tr>
-              <td>Vercel Inc. (hosting, CDN, AI Gateway, BotID)</td>
-              <td>Delivers the website; routes AI requests; blocks bots on the AI tools</td>
-              <td>Standard request logs; for AI tools, the text being processed, in transit</td>
-            </tr>
-            <tr>
-              <td>Google (Gemini AI models, via Vercel AI Gateway)</td>
-              <td>Translation, text recognition and explanations — AI tools only</td>
-              <td>The text or page images of that request only</td>
+              <td>Vercel Inc. (hosting and CDN)</td>
+              <td>Delivers the website&apos;s code to your browser</td>
+              <td>Standard request logs (section 2) — never your files</td>
             </tr>
           </tbody>
         </table>
@@ -141,7 +104,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="your-rights">
-        <h2>6. Your rights</h2>
+        <h2>5. Your rights</h2>
         <p>
           Because we don&apos;t hold personal data about how you use the tools, there&apos;s normally nothing for us to
           access, correct or delete. You can clear your on-device history from the History page. To have email
@@ -151,7 +114,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="changes">
-        <h2>7. Changes to this policy</h2>
+        <h2>6. Changes to this policy</h2>
         <p>
           If we ever add a feature that changes how data is handled — for example a tool that genuinely needs a server
           — we&apos;ll update this page before it launches and clearly label that tool. See also our{" "}

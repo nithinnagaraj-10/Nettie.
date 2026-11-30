@@ -17,8 +17,7 @@ const INCLUDED = [
   "No account, email, or sign-up",
   "No watermarks on your files",
   "No ads and no tracking scripts",
-  "Everyday tools never upload your files",
-  "AI Translate & Understand with generous daily free limits",
+  "Files never leave your device",
   "Works on desktop and mobile browsers",
 ];
 
@@ -31,9 +30,8 @@ export default function PricingPage() {
           Every tool is free. No catch.
         </h1>
         <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          Almost every NETTIE. tool runs in your browser, so your own device does the work and we don&apos;t pay for
-          servers to handle your files. That&apos;s why we don&apos;t charge, show ads, or sell data. The AI tools do
-          cost us money per use, so they have daily free limits.
+          NETTIE. runs entirely in your browser. Because your own device does the processing, we don&apos;t pay for
+          servers to handle your files — so we don&apos;t need to charge you, show you ads, or sell your data.
         </p>
       </header>
 
