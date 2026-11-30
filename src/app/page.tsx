@@ -26,6 +26,7 @@ export default function HomePage() {
 
       <section className="text-center space-y-5 pt-2 sm:pt-4">
         <div className="space-y-3">
+          <p className="text-xs uppercase font-bold tracking-widest text-gold dark:text-gold-soft">Little things, handled.</p>
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-ink dark:text-ivory leading-[1.08] max-w-3xl mx-auto">
             Simple tools for everyday digital work.
           </h1>
@@ -85,6 +86,7 @@ export default function HomePage() {
         className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-coal border border-line dark:border-line-dark space-y-6"
       >
         <div className="space-y-2">
+          <p className="text-xs uppercase font-bold tracking-widest text-gold dark:text-gold-soft">Private by design</p>
           <h2 id="private-by-design" className="text-2xl font-bold text-ink dark:text-ivory tracking-tight">
             Everyday tools run on your device. AI tools never keep your content.
           </h2>
