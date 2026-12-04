@@ -24,6 +24,7 @@ export interface FinderProgress {
 
 const PHRASE_WORDS = 8;
 const MAX_QUERIES = 120;
+const MAX_PAPER_QUERIES = 25;
 const MAX_WIKI_PAGES = 12;
 const MAX_PAPERS = 12;
 const CONCURRENCY = 6;
@@ -63,9 +64,10 @@ export function wikiLanguage(text: string): string {
   return "en";
 }
 
-async function getJson<T>(url: string, signal?: AbortSignal): Promise<T | null> {
+async function getJson<T>(url: string, signal?: AbortSignal, onRateLimited?: () => void): Promise<T | null> {
   try {
     const res = await fetch(url, { signal });
+    if (res.status === 429) onRateLimited?.();
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch (err) {
@@ -130,7 +132,7 @@ export async function findOnlineSources(
   reportText: string,
   onProgress: (p: FinderProgress) => void,
   signal?: AbortSignal
-): Promise<{ sources: OnlineSource[]; queried: number; reachable: { wikipedia: boolean; papers: boolean } }> {
+): Promise<{ sources: OnlineSource[]; queried: number; reachable: { wikipedia: boolean; papers: boolean; papersLimited: boolean } }> {
   const phrases = samplePhrases(reportText);
   const lang = wikiLanguage(reportText);
   const wikiApi = `https://${lang}.wikipedia.org/w/api.php`;
@@ -146,16 +148,25 @@ export async function findOnlineSources(
   const tick = () => onProgress({ done: Math.min(++done, total), total });
   onProgress({ done, total });
 
+  // OpenAlex's free tier allows ~100 searches per day per network, so only a spread-out
+  // subset of phrases is searched there, and searching stops at the first "limit reached".
+  const paperPhrases = new Set(samplePhrases(reportText, MAX_PAPER_QUERIES));
+  let papersLimited = false;
+
   await runPool(
     phrases,
     async (phrase) => {
       const quoted = encodeURIComponent(`"${phrase}"`);
+      const searchPapers = paperPhrases.has(phrase) && !papersLimited;
       const [wiki, oa] = await Promise.all([
         getJson<WikiSearch>(`${wikiApi}?action=query&list=search&srsearch=${quoted}&srlimit=3&srwhat=text&format=json&origin=*`, signal),
-        getJson<OpenAlexResults>(
-          `https://api.openalex.org/works?search=${quoted}&per_page=3&select=id,display_name,doi,publication_year,abstract_inverted_index`,
-          signal
-        ),
+        searchPapers
+          ? getJson<OpenAlexResults>(
+              `https://api.openalex.org/works?search=${quoted}&per_page=3&select=id,display_name,doi,publication_year,abstract_inverted_index`,
+              signal,
+              () => (papersLimited = true)
+            )
+          : Promise.resolve(null),
       ]);
       if (wiki) {
         wikiOk = true;
@@ -211,5 +222,5 @@ export async function findOnlineSources(
   onProgress({ done: total, total });
 
   const topPapers = dedupePapers([...papers.values()]).sort((a, b) => b.hits - a.hits).slice(0, MAX_PAPERS);
-  return { sources: [...wikiSources, ...topPapers], queried: phrases.length, reachable: { wikipedia: wikiOk, papers: papersOk } };
+  return { sources: [...wikiSources, ...topPapers], queried: phrases.length, reachable: { wikipedia: wikiOk, papers: papersOk, papersLimited } };
 }

@@ -92,6 +92,7 @@ export function PlagiarismCheckerTool() {
   const [own, setOwn] = useState<Source[]>([]);
   const [queried, setQueried] = useState(0);
   const [offline, setOffline] = useState(false);
+  const [papersLimited, setPapersLimited] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"document" | "passages">("document");
   const [ownName, setOwnName] = useState("");
@@ -125,7 +126,8 @@ export function PlagiarismCheckerTool() {
       const found = await findOnlineSources(r.text, (p) => setProgress(p.total ? p.done / p.total : 1), controller.signal);
       setOnline(found.sources.map((s: OnlineSource) => ({ id: s.id, name: s.name, text: s.text, url: s.url, kind: s.kind })));
       setQueried(found.queried);
-      setOffline(!found.reachable.wikipedia && !found.reachable.papers);
+      setOffline(!found.reachable.wikipedia && !found.reachable.papers && !found.reachable.papersLimited);
+      setPapersLimited(found.reachable.papersLimited);
       setPhase("done");
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
@@ -289,6 +291,12 @@ export function PlagiarismCheckerTool() {
           {offline && (
             <p role="alert" className="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl">
               Couldn&apos;t reach Wikipedia or the research-paper index, so only your own files (if any) were checked.
+            </p>
+          )}
+          {papersLimited && !offline && (
+            <p role="status" className="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl">
+              The research-paper search reached its free daily limit for your internet connection, so papers were only
+              partly checked. Wikipedia was checked fully. Try again tomorrow for a full paper check.
             </p>
           )}
           <div className="grid sm:grid-cols-3 gap-4">
