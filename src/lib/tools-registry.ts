@@ -23,6 +23,8 @@ export interface ToolMetadata {
   iconName: string;
   processingMode: ProcessingMode;
   privacyModeLabel: string;
+  /** Overrides the default "never uploaded" note when a tool talks to an outside service. */
+  privacyNote?: string;
   supportedFormats?: string[];
   maxFileSizeMB?: number;
   seoTitle: string;
@@ -408,21 +410,23 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     slug: "plagiarism-checker",
     name: "Plagiarism Checker",
     category: "text",
-    description: "Compare your project report with reference papers, websites or other reports and see every matching passage.",
+    description: "Upload your project report and check it against Wikipedia and millions of research papers — see the similarity % and every match.",
     popular: true,
     iconName: "ScanSearch",
     processingMode: "local",
-    privacyModeLabel: "100% Local Comparison",
+    privacyModeLabel: "Local matching · phrase search online",
+    privacyNote:
+      "Your report stays on your device. To find sources, short phrases from it (8 words at a time) are searched on Wikipedia and OpenAlex; the comparison itself runs in your browser.",
     supportedFormats: [".pdf", ".docx", ".txt", ".md"],
     maxFileSizeMB: 50,
-    seoTitle: "Free Plagiarism Checker for Project Reports — Compare with Your Sources",
+    seoTitle: "Free Plagiarism Checker for Project Reports — Checks Wikipedia & Research Papers",
     seoDescription:
-      "Check your mini or major project report for copied text. Compare it with reference papers, websites, seniors' reports or classmates' reports, see a similarity percentage and every match that needs a citation. Free and private.",
+      "Check your mini or major project report for copied text. Searches Wikipedia and 250 million research papers automatically, shows a similarity percentage and every passage that needs a citation. Free, no sign-up.",
     faqs: [
       {
-        question: "Does it search the whole internet like Turnitin?",
+        question: "What does it check against?",
         answer:
-          "No. It compares your report with the sources you add — reference papers, web pages saved as PDF or pasted as text, earlier reports or a classmate's report. Searching the whole internet and journal databases needs paid services like Turnitin, so your college's score may differ.",
+          "Wikipedia (the most common source of copied text in reports) and the abstracts of about 250 million research papers indexed by OpenAlex, found automatically. You can also add your own files, such as seniors' reports. It doesn't cover every website, full-text papers, or Turnitin's private database, so your college's score may differ.",
       },
       {
         question: "How is the similarity percentage calculated?",
@@ -436,7 +440,8 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
       },
       {
         question: "Is my report uploaded?",
-        answer: "No. Your report and sources are read and compared entirely in your browser. Nothing is sent to a server.",
+        answer:
+          "No. Your file is read in your browser and never uploaded. To find sources, short 8-word phrases from it are sent as search queries to Wikipedia and OpenAlex (public, free services). The matching and the report are done in your browser.",
       },
     ],
     relatedSlugs: ["word-counter", "pdf-to-word", "text-formatter"],

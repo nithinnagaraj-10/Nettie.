@@ -15,6 +15,7 @@ export function isLocale(v: string): v is Locale {
 export interface ToolCopy {
   name: string;
   description: string;
+  privacyNote?: string;
 }
 
 export interface LocaleStrings {
@@ -98,7 +99,7 @@ const hi: LocaleStrings = {
     "qr-generator": { name: "QR कोड बनाएँ", description: "लिंक, टेक्स्ट, Wi-Fi, संपर्क, ईमेल या फ़ोन नंबर के लिए QR कोड बनाएँ।" },
     "qr-scanner": { name: "QR कोड स्कैन करें", description: "कैमरे या फ़ोटो से QR कोड पढ़ें।" },
     "word-counter": { name: "शब्द गिनें", description: "शब्द, अक्षर, वाक्य और पढ़ने का समय गिनें।" },
-    "plagiarism-checker": { name: "प्लेजरिज़्म चेकर", description: "अपनी प्रोजेक्ट रिपोर्ट को रेफ़रेंस पेपर, वेबसाइट या दूसरी रिपोर्ट से मिलाएँ और हर मिलता-जुलता हिस्सा देखें।" },
+    "plagiarism-checker": { name: "प्लेजरिज़्म चेकर", description: "अपनी प्रोजेक्ट रिपोर्ट अपलोड करें — यह Wikipedia और लाखों रिसर्च पेपर से अपने-आप मिलान करके समानता प्रतिशत और हर मिलता-जुलता हिस्सा दिखाता है।", privacyNote: "आपकी रिपोर्ट आपके डिवाइस पर ही रहती है। स्रोत ढूँढने के लिए उसके छोटे वाक्यांश (8 शब्द) Wikipedia और OpenAlex पर खोजे जाते हैं; मिलान आपके ब्राउज़र में होता है।" },
     "text-formatter": { name: "टेक्स्ट फ़ॉर्मेटर", description: "टेक्स्ट को बड़े या छोटे अक्षरों में बदलें और फ़ालतू स्पेस हटाएँ।" },
     "gst-calculator": { name: "GST कैलकुलेटर", description: "किसी भी रकम पर GST जोड़ें या हटाएँ, CGST और SGST के साथ।" },
     "emi-calculator": { name: "EMI कैलकुलेटर", description: "होम, कार या पर्सनल लोन की मासिक EMI और कुल ब्याज जानें।" },
@@ -167,7 +168,7 @@ const kn: LocaleStrings = {
     "qr-generator": { name: "QR ಕೋಡ್ ರಚಿಸಿ", description: "ಲಿಂಕ್, ಪಠ್ಯ, Wi-Fi, ಸಂಪರ್ಕ, ಇಮೇಲ್ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆಗೆ QR ಕೋಡ್ ರಚಿಸಿ." },
     "qr-scanner": { name: "QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ", description: "ಕ್ಯಾಮೆರಾ ಅಥವಾ ಫೋಟೋದಿಂದ QR ಕೋಡ್ ಓದಿ." },
     "word-counter": { name: "ಪದಗಳ ಎಣಿಕೆ", description: "ಪದಗಳು, ಅಕ್ಷರಗಳು, ವಾಕ್ಯಗಳು ಮತ್ತು ಓದುವ ಸಮಯವನ್ನು ಎಣಿಸಿ." },
-    "plagiarism-checker": { name: "ಕೃತಿಚೌರ್ಯ ಪರೀಕ್ಷಕ", description: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ವರದಿಯನ್ನು ರೆಫರೆನ್ಸ್ ಪೇಪರ್, ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಇತರ ವರದಿಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ ಮತ್ತು ಹೊಂದಿಕೆಯಾಗುವ ಪ್ರತಿಯೊಂದು ಭಾಗವನ್ನು ನೋಡಿ." },
+    "plagiarism-checker": { name: "ಕೃತಿಚೌರ್ಯ ಪರೀಕ್ಷಕ", description: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ವರದಿಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ — ಇದು Wikipedia ಮತ್ತು ಲಕ್ಷಾಂತರ ಸಂಶೋಧನಾ ಪ್ರಬಂಧಗಳೊಂದಿಗೆ ತಾನಾಗಿಯೇ ಹೋಲಿಸಿ ಹೋಲಿಕೆಯ ಶೇಕಡಾವಾರು ಮತ್ತು ಪ್ರತಿಯೊಂದು ಹೊಂದಿಕೆಯನ್ನು ತೋರಿಸುತ್ತದೆ.", privacyNote: "ನಿಮ್ಮ ವರದಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ. ಮೂಲಗಳನ್ನು ಹುಡುಕಲು ಅದರ ಸಣ್ಣ ವಾಕ್ಯಾಂಶಗಳನ್ನು (8 ಪದಗಳು) Wikipedia ಮತ್ತು OpenAlex ನಲ್ಲಿ ಹುಡುಕಲಾಗುತ್ತದೆ; ಹೋಲಿಕೆ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ." },
     "text-formatter": { name: "ಪಠ್ಯ ಫಾರ್ಮ್ಯಾಟರ್", description: "ಪಠ್ಯವನ್ನು ದೊಡ್ಡ ಅಥವಾ ಸಣ್ಣ ಅಕ್ಷರಗಳಿಗೆ ಬದಲಿಸಿ ಮತ್ತು ಹೆಚ್ಚುವರಿ ಖಾಲಿ ಜಾಗ ತೆಗೆಯಿರಿ." },
     "gst-calculator": { name: "GST ಕ್ಯಾಲ್ಕುಲೇಟರ್", description: "ಯಾವುದೇ ಮೊತ್ತಕ್ಕೆ GST ಸೇರಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ, CGST ಮತ್ತು SGST ವಿವರದೊಂದಿಗೆ." },
     "emi-calculator": { name: "EMI ಕ್ಯಾಲ್ಕುಲೇಟರ್", description: "ಗೃಹ, ವಾಹನ ಅಥವಾ ವೈಯಕ್ತಿಕ ಸಾಲದ ಮಾಸಿಕ EMI ಮತ್ತು ಒಟ್ಟು ಬಡ್ಡಿ ತಿಳಿಯಿರಿ." },

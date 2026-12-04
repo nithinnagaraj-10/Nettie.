@@ -139,7 +139,7 @@ export default async function ToolWorkspacePage({ params }: PageProps) {
             ))}
           </ol>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Everything happens inside your browser. Your files and inputs are never uploaded to a server.
+            {tool.privacyNote ?? "Everything happens inside your browser. Your files and inputs are never uploaded to a server."}
           </p>
         </section>
 

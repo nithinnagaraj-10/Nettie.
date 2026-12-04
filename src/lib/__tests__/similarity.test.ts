@@ -97,3 +97,49 @@ describe("helpers", () => {
     expect(quotedRanges('He said "this is quoted text" and "no".')).toHaveLength(1);
   });
 });
+
+import { samplePhrases, wikiLanguage } from "../onlineSources";
+
+describe("online source helpers", () => {
+  it("samples 8-word phrases from long sentences only", () => {
+    const text = "Short one. " + "This is a fairly long sentence that has well over twelve words in it for testing purposes. ".repeat(3) + "Another long sentence describing the proposed system architecture and its many modules in detail here.";
+    const phrases = samplePhrases(text);
+    expect(phrases.length).toBe(2); // duplicates removed, short sentence skipped
+    expect(phrases.every((p) => p.split(" ").length === 8)).toBe(true);
+  });
+  it("caps the number of queries and spreads them out", () => {
+    const text = Array.from({ length: 500 }, (_, i) => `This long sentence talks about topic number ${i} in enough detail for it to qualify here.`).join(" ");
+    expect(samplePhrases(text, 50)).toHaveLength(50);
+  });
+  it("picks the Wikipedia language from the script", () => {
+    expect(wikiLanguage("This report describes a system.")).toBe("en");
+    expect(wikiLanguage("ಈ ವರದಿಯು ಒಂದು ವ್ಯವಸ್ಥೆಯನ್ನು ವಿವರಿಸುತ್ತದೆ")).toBe("kn");
+    expect(wikiLanguage("यह रिपोर्ट एक प्रणाली का वर्णन करती है")).toBe("hi");
+  });
+});
+
+import { dedupePapers } from "../onlineSources";
+
+describe("dedupePapers", () => {
+  const mk = (name: string, abstract: string, hits = 1) => ({ id: name, name, text: `${name.replace(/\s*\(\d{4}\)$/, "")}. ${abstract}`, url: "", kind: "paper" as const, hits });
+  it("drops junk titles and keeps the oldest copy of an abstract", () => {
+    const abs = "The dominant sequence transduction models are based on complex recurrent networks.";
+    const out = dedupePapers([mk("Attention Is All You Need (2017)", abs, 2), mk("TTT (2025)", abs), mk("Test New Role (2025)", abs), mk("Another Real Paper Title (2020)", "Something else entirely here.")]);
+    expect(out.map((p) => p.name).sort()).toEqual(["Another Real Paper Title (2020)", "Attention Is All You Need (2017)"]);
+  });
+});
+
+describe("scoring edge cases", () => {
+  it("a stray quotation mark doesn't hide the rest of the document", () => {
+    const report = `He said "hello and then forgot to close it. ${source.text}\n\nMore writing here with a closing quote much later" end.`;
+    const r = compareTexts(report, [source], { excludeQuotes: true });
+    expect(r.passages.length).toBeGreaterThan(0);
+    expect(r.matchedWords).toBeGreaterThan(15);
+  });
+  it("uncited share never exceeds the total", () => {
+    const report = `"${source.text}" ${source.text} ${source.text}`;
+    const r = compareTexts(report, [source], { excludeQuotes: true });
+    expect(r.uncitedPercent).toBeLessThanOrEqual(100);
+    expect(r.uncitedPercent).toBeLessThanOrEqual(r.percent);
+  });
+});

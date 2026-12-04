@@ -86,7 +86,8 @@ export function findReferencesStart(text: string): number | null {
 /** Character ranges inside quotation marks ("…", “…”, ‘…’ with at least 3 words). */
 export function quotedRanges(text: string): [number, number][] {
   const ranges: [number, number][] = [];
-  for (const m of text.matchAll(/["“]([^"“”]{10,}?)["”]/g)) {
+  // A real quotation stays within one paragraph and is reasonably short.
+  for (const m of text.matchAll(/["“]([^"“”\n]{10,600}?)["”]/g)) {
     if ((m[1].match(/\S+/g) ?? []).length >= 3) ranges.push([m.index!, m.index! + m[0].length]);
   }
   return ranges;
@@ -147,6 +148,7 @@ export function compareTexts(report: string, sources: SourceDoc[], options: Simi
 
   // Merge consecutive words owned by the same source into passages.
   const passages: MatchPassage[] = [];
+  const passageRanges: [number, number][] = [];
   for (let i = 0; i < tokens.length; ) {
     if (owner[i] === -1) {
       i++;
@@ -170,14 +172,20 @@ export function compareTexts(report: string, sources: SourceDoc[], options: Simi
       quoted,
       cited: hasCitationAfter(body, end) || quoted,
     });
+    passageRanges.push([i, j]);
     i = j + 1;
   }
 
   const total = tokens.filter((_, i) => counted(i)).length;
   const matched = tokens.filter((_, i) => owner[i] !== -1 && counted(i)).length;
-  const uncitedWords = passages
-    .filter((p) => !p.cited && !(options.excludeQuotes && p.quoted))
-    .reduce((sum, p) => sum + p.wordCount, 0);
+  // Count uncited words token by token, so excluded (quoted) words never inflate it past the total.
+  const passageTokenRanges = passageRanges;
+  let uncitedWords = 0;
+  passages.forEach((p, pi) => {
+    if (p.cited) return;
+    const [a, b] = passageTokenRanges[pi];
+    for (let k = a; k <= b; k++) if (counted(k)) uncitedWords++;
+  });
   const pct = (x: number) => (total ? Math.round((x / total) * 1000) / 10 : 0);
 
   return {

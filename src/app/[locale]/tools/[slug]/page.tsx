@@ -121,7 +121,7 @@ export default async function LocalizedToolPage({ params }: Props) {
               <li key={step}>{step}</li>
             ))}
           </ol>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">{t.privacyNote}</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">{copy.privacyNote ?? t.privacyNote}</p>
         </section>
 
         <section className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 space-y-3">

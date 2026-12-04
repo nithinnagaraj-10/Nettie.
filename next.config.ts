@@ -12,7 +12,8 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  "connect-src 'self' blob: data:",
+  // Plagiarism Checker searches short phrases on Wikipedia and OpenAlex (free public APIs).
+  "connect-src 'self' blob: data: https://*.wikipedia.org https://api.openalex.org",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",

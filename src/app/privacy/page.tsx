@@ -31,7 +31,9 @@ export default function PrivacyPage() {
           When you choose a file or type into a tool, it is processed by JavaScript running in your browser tab, using
           open-source libraries such as pdf-lib, PDF.js and mammoth together with the browser&apos;s Canvas API. The
           data stays in your device&apos;s memory only while the tab is open. We never receive it, and no tool uses
-          server-side processing.
+          server-side processing. The one exception to &quot;nothing leaves your browser&quot; is the Plagiarism Checker:
+          to find possible sources it sends short phrases (8 words at a time) from your report as search queries to
+          Wikipedia and OpenAlex, two free public services. Your file itself is never uploaded.
         </p>
         <p>
           You can check this yourself: open your browser&apos;s developer tools, switch to the Network tab, and use any
@@ -97,6 +99,11 @@ export default function PrivacyPage() {
               <td>Vercel Inc. (hosting and CDN)</td>
               <td>Delivers the website&apos;s code to your browser</td>
               <td>Standard request logs (section 2) — never your files</td>
+            </tr>
+            <tr>
+              <td>Wikimedia Foundation (Wikipedia) and OurResearch (OpenAlex)</td>
+              <td>Search for possible sources — Plagiarism Checker only</td>
+              <td>Short 8-word search phrases from the report being checked</td>
             </tr>
           </tbody>
         </table>
