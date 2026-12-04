@@ -36,6 +36,7 @@ const TOOLS: Record<string, React.ComponentType> = {
   "qr-scanner": dynamic(() => import("./qr/QrScannerTool").then((m) => m.QrScannerTool), { ssr: false, loading: ToolLoading }),
   // Text
   "word-counter": dynamic(() => import("./text/WordCounterTool").then((m) => m.WordCounterTool), { ssr: false, loading: ToolLoading }),
+  "plagiarism-checker": dynamic(() => import("./text/PlagiarismCheckerTool").then((m) => m.PlagiarismCheckerTool), { ssr: false, loading: ToolLoading }),
   "text-formatter": dynamic(() => import("./text/TextFormatterTool").then((m) => m.TextFormatterTool), { ssr: false, loading: ToolLoading }),
   // Calculators
   "gst-calculator": dynamic(() => import("./calculators/GstCalculatorTool").then((m) => m.GstCalculatorTool), { ssr: false, loading: ToolLoading }),

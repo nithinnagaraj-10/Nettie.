@@ -403,6 +403,45 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     relatedSlugs: ["word-counter", "json-formatter"]
   },
 
+  {
+    id: "plagiarism-checker",
+    slug: "plagiarism-checker",
+    name: "Plagiarism Checker",
+    category: "text",
+    description: "Compare your project report with reference papers, websites or other reports and see every matching passage.",
+    popular: true,
+    iconName: "ScanSearch",
+    processingMode: "local",
+    privacyModeLabel: "100% Local Comparison",
+    supportedFormats: [".pdf", ".docx", ".txt", ".md"],
+    maxFileSizeMB: 50,
+    seoTitle: "Free Plagiarism Checker for Project Reports — Compare with Your Sources",
+    seoDescription:
+      "Check your mini or major project report for copied text. Compare it with reference papers, websites, seniors' reports or classmates' reports, see a similarity percentage and every match that needs a citation. Free and private.",
+    faqs: [
+      {
+        question: "Does it search the whole internet like Turnitin?",
+        answer:
+          "No. It compares your report with the sources you add — reference papers, web pages saved as PDF or pasted as text, earlier reports or a classmate's report. Searching the whole internet and journal databases needs paid services like Turnitin, so your college's score may differ.",
+      },
+      {
+        question: "How is the similarity percentage calculated?",
+        answer:
+          "Both texts are split into runs of words (7 by default). Any run that appears in a source counts as matching, ignoring capital letters and punctuation. The percentage is the share of your report's words that are part of a match. Quoted text and the references section can be left out.",
+      },
+      {
+        question: "What does \"needs citation\" mean?",
+        answer:
+          "The passage matches a source but has no quotation marks and no citation like [3] or (Sharma, 2021) right after it. Either quote it and cite the source, or explain the idea in your own words and still cite where it came from.",
+      },
+      {
+        question: "Is my report uploaded?",
+        answer: "No. Your report and sources are read and compared entirely in your browser. Nothing is sent to a server.",
+      },
+    ],
+    relatedSlugs: ["word-counter", "pdf-to-word", "text-formatter"],
+  },
+
   // --- CALCULATORS ---
   {
     id: "gst-calculator",
@@ -582,6 +621,7 @@ export function getToolsByCategory(category: ToolCategory): ToolMetadata[] {
 
 /** Extra words people type that don't appear in a tool's name or description. */
 const SEARCH_ALIASES: Record<string, string> = {
+  "plagiarism-checker": "plagiarism similarity copy check report project thesis turnitin compare duplicate",
   "merge-pdf": "combine join append",
   "split-pdf": "extract pages separate cut",
   "compress-pdf": "shrink reduce smaller size optimize",

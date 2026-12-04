@@ -14,6 +14,7 @@ const LOADERS: Record<string, () => Promise<unknown>> = {
   "qr-generator": () => import("./qr/QrGeneratorTool"),
   "qr-scanner": () => import("./qr/QrScannerTool"),
   "word-counter": () => import("./text/WordCounterTool"),
+  "plagiarism-checker": () => import("./text/PlagiarismCheckerTool"),
   "text-formatter": () => import("./text/TextFormatterTool"),
   "gst-calculator": () => import("./calculators/GstCalculatorTool"),
   "emi-calculator": () => import("./calculators/EmiCalculatorTool"),

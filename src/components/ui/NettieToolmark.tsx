@@ -22,6 +22,15 @@ export function NettieToolmark({ slug, className = "", size = "md" }: NettieTool
 
   const renderGlyph = () => {
     switch (slug) {
+      case "plagiarism-checker":
+        return (
+          <g>
+            <rect x="5" y="4" width="15" height="20" rx="2.5" strokeWidth="2" />
+            <path d="M 9,10 H 16 M 9,14 H 14" strokeWidth="1.8" />
+            <circle cx="21" cy="21" r="5" strokeWidth="2" />
+            <path d="M 24.6,24.6 L 28,28" strokeWidth="2.2" />
+          </g>
+        );
       case "merge-pdf":
         return (
           <g>
